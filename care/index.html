@@ -337,7 +337,10 @@ html.m-app,html.m-care{height:100%}html.m-app body,html.m-care body{min-height:1
 .msgc{padding:12px 16px}.msgc .who{display:flex;justify-content:space-between;align-items:center}.msgc .who span:first-child{display:flex;gap:6px;align-items:center}.msgc .who svg{width:20px;height:20px}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tday .nowc:not(.alld){align-items:center;text-align:center;justify-content:center}.tday .nowc:not(.alld) .cap{position:static;order:-1;width:100px;height:92px;margin:0 auto 6px}.tday .nowc:not(.alld) .pr{padding-right:0}.tday .nowc:not(.alld) .btn.pri{margin-top:16px;width:100%}.tday .nowc:not(.alld) .btn3{width:100%}.compact .tday .nowc:not(.alld) .cap{width:64px;height:58px;margin-bottom:2px}.compact .tday .nowc .t{font-size:calc(24px*var(--kh,1));line-height:calc(30px*var(--kh,1))}.compact .tday .nowc:not(.alld) .btn.pri{margin-top:12px}.compact .tday .nowc{padding-top:14px;padding-bottom:8px}
-.short .tday .nowc:not(.alld) .cap{width:72px;height:66px}</style></head><body>
+.short .tday .nowc:not(.alld) .cap{width:72px;height:66px}.scroll{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 32px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 32px),transparent 100%);padding-top:18px}
+.fade{display:none!important}
+.short .scroll,.compact .scroll{-webkit-mask-image:none;mask-image:none}
+</style></head><body>
 <div class="stage">
  <div class="side"><h1>Steadie</h1><p>Clickable prototype of the patient app. Start as a new patient on day 1, or explore a typical day in week 5.</p><button id="onb" type="button">First launch · Day 1</button> <button id="ptog" type="button" style="margin-top:8px">Show care team portal</button> <button id="fitb" type="button" aria-pressed="false" style="margin-top:8px">Fit to window</button> <button id="restart" type="button" style="margin-top:8px">Explore day 34</button>
  <ul><li>Day 1: onboarding, reminders, first reading</li><li>Day 34: medicines, walk, check-in</li><li>Log a high blood pressure, then review it in the care team portal</li><li>Profile: text size up to 200%, reduce motion</li></ul></div>
@@ -388,7 +391,7 @@ const disc=()=>'';
 const tabs=on=>{if(S.k>=1.5||NARROW){const inMore=on=='progress'||on=='profile';return `<div class="tabs tabsL">${[['today','Today'],['plan','Plan'],['ask','Ask']].map(t=>`<div class="tab${t[0]==on?' on':''}" data-a="tab:${t[0]}" role="button" tabindex="0">${ic[t[0]]}${t[1]}</div>`).join('')}<div class="tab${inMore?' on':''}" data-a="more" role="button" tabindex="0" aria-label="More: Progress and Profile">${ic.dotsT}More</div></div>`}
  return `<div class="tabs">${[['today','Today'],['plan','Plan'],['progress','Progress'],['ask','Ask'],['profile','Profile']].map(t=>`<div class="tab${t[0]==on?' on':''}" data-a="tab:${t[0]}" role="button" tabindex="0">${ic[t[0]=='profile'?'userT':t[0]]}${t[1]}</div>`).join('')}</div>`};
 const hd=(t,p)=>`<div class="hd"><div><h2>${t}</h2><p>${p}</p></div>${sos()}</div>`;
-const DAYT=()=>D1()?'Thursday':'Tuesday';const DATE=()=>D1()?'29 October':'1 December';const DAYN=()=>D1()?1:34;
+const WDAY=()=>D1()?'Thursday':'Tuesday';const DAYT=()=>D1()?'29 October':'1 December';const DATE=WDAY;const DAYN=()=>D1()?1:34;
 function bpState(b){if(b.sys>=140||b.dia>=90)return 'high';if(b.sys<100||b.dia<60)return 'low';return 'ok'}
 function bpChip(b){const st=bpState(b),r=S.revd&&S.revd['bp-'+b.time];
  if(r&&r.st=='ok')return `<span class="bps okc">${ic.ck}Reviewed by care team</span>`;
@@ -417,7 +420,7 @@ function planCard(){const it=planItems(),cur=it.findIndex(x=>x[2]=='todo'),n=don
   :rest.length?`<div class="pnext">Next</div>${rest.map(x=>`<div class="prow"><time>${x[0]}</time><span>${x[1]}</span></div>`).join('')}`
   :`<div class="pall soft">${IC_DONE}<div><b>Last task for today</b><span>Nothing else after this.</span></div></div>`;
  return `<div class="card pcd tap" data-a="tab:plan" role="button" tabindex="0" aria-label="Today's plan, ${n} of ${T} done. See all"><div class="ph2"><b>Today’s plan</b><span>${n} of ${T} done${ic.chev}</span></div><div class="pbar2" aria-hidden="true">${Array.from({length:T},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>${body}</div>`}
-function V_today(){return `<div class="tday">`+sb()+hd(DAYT(),`${DATE()}, day ${DAYN()} of recovery`)+stats()+(S.msg&&!S.msgRead?msgCard():'')+nowCard()+planCard()+`</div>`+disc()+tabs('today')+sosTip()}
+function V_today(){return `<div class="tday">`+sb()+hd(DAYT(),`${WDAY()} · Day ${DAYN()} of 84`)+stats()+(S.msg&&!S.msgRead?msgCard():'')+nowCard()+planCard()+`</div>`+disc()+tabs('today')+sosTip()}
 function V_bpd(){const b=S.bp,h=S.bpHist.slice().reverse();
  const rnote=b&&S.revd&&S.revd['bp-'+b.time];const note=rnote?(rnote.st=='ok'?`Dr. Koval reviewed this reading at ${rnote.at}.`:`Dr. Koval will contact you about this reading.`):(b&&bpState(b)!='ok'?'Your care team will see this reading.':'');
  const last=b?`<div class="card bpl"><div class="l">Last reading · today, ${b.time}</div><div class="bvv"><b>${b.sys}/${b.dia}</b><span>mmHg</span></div>${b.pulse?`<div class="s">Pulse ${b.pulse} bpm</div>`:''}<div class="bprow0">${bpChip(b)}<button class="btn2" data-a="bpEdit" aria-label="Edit reading from ${b.time}">Edit reading</button></div>${note?`<div class="s" style="margin-top:8px">${note}</div>`:''}</div>`
@@ -443,7 +446,7 @@ function V_plan(){
  if(c=='todo'&&walked())rows+=`<div class="r nw"><time>19:00</time><span class="d"><i></i></span>${box('Now','Evening check-in','2 short questions',{html:'<button class="btn pri mt" data-a="chk1">Start check-in</button>'})}</div>`;
  else rows+=trow(c=='done'?'dn':'fu','19:00',c=='done'?'<b>Evening check-in <em>· Done</em></b>':'<b>Evening check-in</b><span>2 short questions</span>',c=='done'?ic.tick:'');
  const wd=D1()?[['Th',29],['F',30],['S',31],['S',1],['M',2],['T',3],['W',4]]:[['Th',26],['F',27],['S',28],['S',29],['M',30],['T',1],['W',2]],ti=D1()?0:5;const wk=wd.map((d,i)=>`<div${i==ti?' class="on"':''}>${d[0]}<b>${d[1]}</b></div>`).join('');
- return sb()+hd(DAYT(),`${DATE()}, ${done()} of ${TOTAL()} done`)+`<div class="scroll"><div class="card wk" style="padding:10px 8px">${wk}</div><div class="card tl">${rows}</div>${medsCard()}</div><div class="fade"></div>`+disc()+tabs('plan')}
+ return sb()+hd(DAYT(),`${WDAY()} · ${done()} of ${TOTAL()} done`)+`<div class="scroll"><div class="card wk" style="padding:10px 8px">${wk}</div><div class="card tl">${rows}</div>${medsCard()}</div><div class="fade"></div>`+disc()+tabs('plan')}
 function V_progress1(){const C=2*Math.PI*104,seg=C/12;let r='';for(let i=0;i<12;i++)r+=`<circle cx="118" cy="118" r="104" fill="none" stroke="#C9D4E8" stroke-width="14" stroke-dasharray="${seg-8} ${C}" stroke-dashoffset="${-i*seg}" transform="rotate(-88 118 118)"/>`;
  return sb()+hd('Progress','Your 12-week recovery plan')+`<div class="scroll"><div class="ring"><svg viewBox="0 0 236 236" width="176" height="176">${r}</svg><span class="h"></span></div><div class="wkt"><b>Week 1 of 12</b><span>Day 1 of 84</span></div><div class="card" style="margin-top:14px;text-align:center"><div class="t" style="font-size:calc(20px*var(--k,1))">Your first week starts today</div><div class="s" style="margin:6px 0 14px">${done()?done()+' of '+TOTAL()+' done today. Your progress will build up here.':'Each day you follow your plan, your progress will show here.'}</div><button class="btn sec" data-a="tab:plan">See today’s plan</button></div></div><div class="fade"></div>`+disc()+tabs('progress')}
 function V_progress(){if(D1())return V_progress1();
