@@ -1,7 +1,8 @@
 # Steadie
 
-Clickable prototype of Steadie, a concept app for home cardiac rehabilitation, with a care team portal.
+Design concept of a home cardiac rehabilitation product, in two parts:
 
-Live demo: https://ich-commits.github.io/Steadie/
+- Patient app: https://ich-commits.github.io/Steadie/app/
+- Care Team web app: https://ich-commits.github.io/Steadie/care/
 
-This is a design concept made for a portfolio. It is not a medical product, and all patients, doctors and readings in it are fictional.
+Open both in the same browser to see them work together. This is a portfolio concept, not a medical product; all patients, doctors and readings are fictional.
