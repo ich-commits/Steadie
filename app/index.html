@@ -51,6 +51,7 @@ body{margin:0;background:#34373C;color:var(--ink);font:16px/1.4 Inter,system-ui,
 .short .scr{overflow-y:auto;scrollbar-width:none}.short .scr::-webkit-scrollbar{display:none}.short .bot{position:relative;left:auto;right:auto;bottom:auto}.short .scroll{position:static;overflow:visible;padding-bottom:0}.short .fade{display:none}
 html.m-app,html.m-care{height:100%}html.m-app body,html.m-care body{min-height:100%;overflow:hidden}html.m-app .stage,html.m-care .stage{padding:0;gap:0;min-height:0;height:100dvh;align-items:stretch}html.m-app .side,html.m-care .side{display:none}html.m-app .ph{border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 80px rgba(0,0,0,.35)}html.m-app .sb{visibility:visible}html.m-app.phone .sb{visibility:hidden;padding:0;height:6px;overflow:hidden}html.m-app.phone .scroll{top:88px}html.m-app.phone .tip{top:90px}.sbr{display:inline-flex;align-items:center;gap:6px}html.m-care .wrap{display:none}html.m-care .po{border-radius:0;box-shadow:none;width:100vw;height:100dvh}html.m-care .pwrap{width:100vw}html.m-app .ph,html.m-app .wrap{width:min(100vw,430px);height:100dvh}html.m-care .pbody{height:calc(100% - 56px)}html.m-care .pmain{max-width:1100px}
 @media(max-width:500px){html.m-app .ph{box-shadow:none}}
+.tro{display:flex;align-items:center;justify-content:space-between;gap:12px}.tundo{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font:600 calc(16px*var(--k,1)) Inter,sans-serif;cursor:pointer}
 .nowc{margin-top:14px}.nowc .l{margin-top:0}
 .tday{position:absolute;left:0;right:0;top:0;bottom:100px;display:flex;flex-direction:column}.tday .heart{flex:1 1 auto;min-height:0;max-height:200px;width:100%;margin:6px auto;background-size:contain}.tday>.card{flex:none}
 .big .tday,.short .tday{position:static;display:block}.short .tday .heart{display:block;height:132px;max-height:none}
@@ -393,8 +394,8 @@ function sosTip(){return S.sosTip?`<div class="tip" role="dialog" aria-label="Ab
 function nowCard(){
  if(S.med=='due')return `<div class="card nowc tap" data-a="medSheet" role="button" tabindex="0" aria-label="Metoprolol 50 mg, details and options"><div class="l">Now, 08:00</div><div class="t pr">Metoprolol 50 mg</div><div class="s pr">1 tablet after breakfast</div><span class="cap${S.remindAt?'':' bob'}"></span><span class="chevr">${ic.chev}</span><button class="btn pri mt" data-a="took">I took it</button><button class="btn3" data-a="medSheet">${S.remindAt?'Reminder at '+S.remindAt+' · Dose options':'Dose options'}</button></div>`;
  const head=S.walk=='todo'?(S.med=='taken'?`<div class="row${S.pop?' pop':''}"><span>${ic.ck}Metoprolol taken, 08:02</span><a data-a="undo">Undo</a></div>`:`<div class="row gr"><span>${ic.sk}Metoprolol skipped · ${REASONS[S.reason]}</span><a data-a="undo">Undo</a></div>`):'';
- if(S.walk=='todo')return `<div class="card nowc">${head}<div class="l">Now, 11:00</div><div class="t">Walk ${S.goal} min</div><div class="s">Easy pace, keep your pulse under 110</div><button class="btn pri mt" data-a="walkIntro">Start walk</button></div>`;
- if(S.chk=='todo')return `<div class="card nowc">${S.walk=='early'?`<div class="row gr"><span>${ic.sk}Walk ended early, ${S.mins} of ${S.goal} min</span></div>`:`<div class="row"><span>${ic.ck}Walk done, ${S.mins} min</span></div>`}<div class="l">Now, 19:00</div><div class="t">Evening check-in</div><div class="s">2 short questions</div><button class="btn pri mt" data-a="chk1">Start check-in</button></div>`;
+ if(S.walk=='todo')return `<div class="card nowc"><div class="l">Now, 11:00</div><div class="t">Walk ${S.goal} min</div><div class="s">Easy pace, keep your pulse under 110</div><button class="btn pri mt" data-a="walkIntro">Start walk</button></div>`;
+ if(S.chk=='todo')return `<div class="card nowc"><div class="l">Now, 19:00</div><div class="t">Evening check-in</div><div class="s">2 short questions</div><button class="btn pri mt" data-a="chk1">Start check-in</button></div>`;
  return `<div class="card nowc"><div class="l">Today, 19:08</div><div class="t">${done()==TOTAL()?'All done for today':'Done for today'}</div><div class="s">${done()==TOTAL()?'You did all '+TOTAL()+' things on your plan. Rest well.':'You did '+done()+' of '+TOTAL()+' things on your plan. Rest well.'}</div><div class="s" style="border-top:1px solid #EDF0F4;margin-top:14px;padding-top:12px">Tomorrow, 07:30<br><b style="color:#0D1626">Ramipril 5 mg</b></div></div>`;
 }
 function V_today(){return `<div class="tday">`+sb()+hd(DAYT(),`${DATE()}, day ${DAYN()} of recovery`)+stats()+(S.msg&&!S.msgRead?msgCard():'<span class="heart"></span>')+nowCard()+`</div>`+disc()+tabs('today')+sosTip()}
@@ -552,7 +553,8 @@ function bigLayout(){const sc=ph.querySelector('.scr');if(!sc)return;const keep=
 const TABS=['today','plan','progress','ask','profile'];
 const KS=[1,1.25,1.5,2];const KNAME={1:'Standard',1.25:'Large',1.5:'Larger',2:'Largest (200%)'};
 function go(s){S.overlay=null;S.scr=s;render()}
-let toastT;function toast(t){S.toast=t;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},2600)}
+let toastT;function undoToast(t){S.toast=`<span class="tro"><span>${t}</span><button type="button" class="tundo" data-a="undo">Undo</button></span>`;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},6000)}
+function toast(t){S.toast=t;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},2600)}
 function startWalk(){stopTimer();timer=setInterval(()=>{if(S.paused)return;S.el+=reduce?60:12;if(S.el>=S.goal*60){S.el=S.goal*60;stopTimer();go('walkRate');return}if(S.scr=='walkRun')walkTick()},100)}
 function finishWalk(){S.mins=Math.max(1,Math.round(S.el/60));S.walk=S.el>=S.goal*60?'done':'early'}
 function stopTimer(){if(timer){clearInterval(timer);timer=null}}
@@ -566,7 +568,7 @@ function act(a){const[k,v]=a.split(':');
  case 'more':S.overlay='more';render();break;
  case 'readMsg':S.msgRead=true;S.overlay=null;render();toast('Your care team can see you read it.');break;
  case 'msgOpen':S.overlay='msg';render();break;
- case 'took':S.med='taken';S.remindAt=null;S.overlay=null;S.pop=1;render();S.pop=0;break;
+ case 'took':S.med='taken';S.remindAt=null;S.overlay=null;S.pop=1;undoToast('Metoprolol taken, 08:02');S.pop=0;break;
  case 'medSheet':S.overlay='med';render();break;
  case 'why':S.ask='meto';stopTimer();go('ask');break;
  case 'remind':S.remindAt='08:32';S.overlay=null;toast('Okay. We will remind you at 08:32.');break;
@@ -574,9 +576,9 @@ function act(a){const[k,v]=a.split(':');
  case 'dismiss':S.overlay=null;render();break;
  case 'skip':S.back=S.scr;S.skipSel=null;go('skip');break;
  case 'reason':S.skipSel=+v;render();break;
- case 'skipOk':if(S.skipSel==null)return;S.med='skipped';S.reason=S.skipSel;go(S.back||'today');break;
+ case 'skipOk':if(S.skipSel==null)return;S.med='skipped';S.reason=S.skipSel;S.scr=S.back||'today';S.overlay=null;undoToast('Dose skipped');break;
  case 'close':go(S.back&&S.back!='skip'?S.back:'today');break;
- case 'undo':S.remindAt=null;S.med='due';S.reason=null;render();break;
+ case 'undo':clearTimeout(toastT);S.toast=null;S.remindAt=null;S.med='due';S.reason=null;render();break;
  case 'walkIntro':S.back=S.scr;go('walkIntro');break;
  case 'walkStart':S.el=0;S.paused=false;go('walkRun');startWalk();break;
  case 'walkPause':S.paused=!S.paused;{const b=ph.querySelector('#wpause');if(b)b.textContent=S.paused?'Resume':'Pause';}break;
