@@ -679,6 +679,18 @@ button.cx-logo{width:100%;text-align:left;border-radius:12px}
 @container (max-width:1180px){.cx-vc header b{white-space:normal;font-size:14px}.cx-vv strong{font-size:22px}}
 @container (max-width:640px){.ptoast-wrap{bottom:76px;width:calc(100% - 32px)}.ptoast-wrap .ptoast{justify-content:center}}
 .cx-seg{max-width:100%;scrollbar-width:none}.cx-seg::-webkit-scrollbar{display:none}.cx-seg button{white-space:nowrap;flex:none}
+/* v5: phone tab bar in the patient app's style */
+@container (max-width:640px){
+.cx-nav{position:fixed;left:10px;right:10px;bottom:14px;z-index:30;height:74px;padding:0 5px!important;background:#fff;border:0!important;border-radius:37px;box-shadow:0 2px 6px rgba(13,22,38,.06),0 10px 30px rgba(13,22,38,.10)}
+.cx-nav nav{display:grid!important;grid-template-columns:repeat(5,1fr);gap:0;align-items:center}
+.cx-nav nav button{flex-direction:column;justify-content:center;gap:3px;width:auto!important;height:64px!important;border-radius:32px;color:#2B3443;font-weight:600;box-shadow:none!important;background:transparent}
+.cx-nav nav button span{display:block!important;flex:none;font-size:13px;line-height:1.1;letter-spacing:-.01em}
+.cx-nav nav button svg{width:24px;height:24px}
+.cx-nav nav button.on{background:#EAF0FB;color:#325EC1}
+.cx-nav nav button i{top:4px!important;right:calc(50% - 26px)!important}
+.cx-body{padding-bottom:110px!important}}
+.cx-chip{white-space:nowrap;flex:none}
+.cx-chip.ok{width:auto;margin-top:0;height:26px;border-radius:13px;font-size:13px;gap:0}
 .ctm{text-align:center;padding:20px 18px 18px}.ctm .t{font-size:calc(19px*var(--k,1));font-weight:700;margin:12px 0 2px}.ctm .s{color:var(--mut)}
 .ctst{display:flex;justify-content:center}.ctst img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:0 -9px;box-shadow:0 2px 8px rgba(13,22,38,.12)}.ctst img:nth-child(1){position:relative;z-index:2;width:80px;height:80px;margin-top:-4px}
 .ctl{padding:4px 16px}.ctp{display:flex;align-items:center;gap:14px;padding:12px 0}.ctp+.ctp{border-top:1px solid var(--line)}
