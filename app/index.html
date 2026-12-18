@@ -340,6 +340,187 @@ html.m-app,html.m-care{height:100%}html.m-app body,html.m-care body{min-height:1
 .short .tday .nowc:not(.alld) .cap{width:72px;height:66px}.scroll{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 32px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 32px),transparent 100%);padding-top:18px}
 .fade{display:none!important}
 .short .scroll,.compact .scroll{-webkit-mask-image:none;mask-image:none}
+
+/* ===== Care Team CRM (cx) ===== */
+.po{container-type:inline-size;background:#F6F5F2!important}
+.cx{--cxl:#E7E4DE;--cxm:#5B6472;--cxs:0 1px 2px rgba(13,22,38,.04),0 4px 14px rgba(13,22,38,.05);display:grid;grid-template-columns:244px 1fr;height:100%;font-size:15px;line-height:1.45;color:#0D1626}
+.cx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cx button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.cx button:focus-visible,.cx input:focus-visible,.cx textarea:focus-visible{outline:3px solid #9DB9EC;outline-offset:2px}
+.cx-mut{color:var(--cxm);font-size:14px}
+.cx-mut.sm{margin:8px 0 0}
+.cx-av{width:var(--s)!important;height:var(--s);border-radius:50%;overflow:hidden;flex:none!important;min-width:var(--s);background:#E9E6E0;display:inline-block}
+.cx-av img{width:100%;height:100%;object-fit:cover;display:block}
+/* nav */
+.cx-nav{background:#FBFAF8;border-right:1px solid var(--cxl);display:flex;flex-direction:column;padding:20px 14px 16px;gap:6px;min-height:0;overflow:auto}
+.cx-logo{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;padding:0 6px 18px}
+.cx-logo span{grid-row:1/3;width:36px;height:36px;border-radius:11px;background:#325EC1;color:#fff;display:grid;place-items:center}
+.cx-logo span svg{fill:#fff;stroke:none;width:18px;height:18px}
+.cx-logo b{font-size:17px;line-height:1.1}.cx-logo em{font-style:normal;font-size:13px;color:var(--cxm)}
+.cx-nav nav{display:flex;flex-direction:column;gap:2px}
+.cx-nav nav button{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;color:#2B3443;font-weight:500}
+.cx-nav nav button:hover{background:#F0EEE9}
+.cx-nav nav button.on{background:#fff;color:#325EC1;font-weight:600;box-shadow:var(--cxs)}
+.cx-nav nav button span{flex:1}
+.cx-nav nav button i{font-style:normal;min-width:24px;height:22px;border-radius:11px;background:#325EC1;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 7px}
+.cx-shift{margin-top:auto;padding:14px 10px;border-top:1px solid var(--cxl)}
+.cx-stack{display:flex;margin-top:8px}.cx-stack .cx-av{border:2px solid #FBFAF8;margin-right:-8px}
+.cx-me{display:flex;align-items:center;gap:10px;padding:12px 10px 0;border-top:1px solid var(--cxl)}
+.cx-me b,.cx-tm b,.cx-pn b,.cx-th b{display:block;font-size:15px}
+.cx-me em,.cx-tm em,.cx-pn em,.cx-th em,.cx-med em{display:block;font-style:normal;color:var(--cxm);font-size:14px}
+/* main */
+.cx-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cx-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;border-bottom:1px solid var(--cxl);background:#F6F5F2}
+.cx-topr{display:flex;align-items:center;gap:14px}
+.cx-search{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--cxl);width:min(360px,100%);color:var(--cxm)}
+.cx-search input{border:0;outline:0;font:inherit;flex:1;min-width:0;background:none;color:#0D1626}
+.cx-ic{position:relative;width:44px;height:44px;border-radius:12px;display:grid!important;place-items:center;background:#fff!important;border:1px solid var(--cxl)!important}
+.cx-ic i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:#C4321F;border:2px solid #fff}
+.cx-body{flex:1;overflow:auto;padding:24px 28px 40px}
+.cx-btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px!important;border-radius:12px;font-weight:600!important;white-space:nowrap}
+.cx-btn.pri{background:#325EC1!important;color:#fff!important}
+.cx-btn.pri:hover{background:#2A51AA!important}
+.cx-btn.ghost{background:#fff!important;border:1px solid #D5DBE5!important;color:#1E3F8A!important}
+.cx-btn.sm{height:38px;padding:0 14px!important}
+.cx-btn[disabled]{opacity:.55;cursor:default}
+.cx-btn svg{width:18px;height:18px}
+.cx-link{color:#325EC1!important;font-weight:600}
+.cx-hello{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+.cx-hello h1{margin:0;font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.cx-hello p{margin:4px 0 0;color:var(--cxm);font-size:16px}
+.cx-card{background:#fff;border-radius:18px;box-shadow:var(--cxs);padding:18px 20px;border:1px solid #EFECE6}
+.cx-ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.cx-ch h2{margin:0;font-size:18px}.cx-ch h3{margin:0;font-size:15px;color:var(--cxm);font-weight:600}
+.cx-ch.sub{margin:18px 0 6px;padding-top:14px;border-top:1px solid #F0EDE8}
+.cx-cnt{min-width:26px;height:24px;border-radius:12px;background:#EEF3FB;color:#325EC1;font-weight:700;font-size:14px;display:grid;place-items:center;padding:0 8px}
+.cx-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:600;white-space:nowrap}
+.cx-chip.red{background:#FBE4E2;color:#A12A1A}.cx-chip.amber{background:#FDF0DC;color:#7A4A00}.cx-chip.grey{background:#EEF0F3;color:#465061}.cx-chip.ok{background:#E3F4EA;color:#1D6B3D}
+/* kpis */
+.cx-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.cx-kpi{background:#fff;border-radius:18px;box-shadow:var(--cxs);border:1px solid #EFECE6;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.cx-kpi span{color:var(--cxm);font-size:14px;font-weight:500}.cx-kpi b{font-size:32px;line-height:1.15;letter-spacing:-.02em}.cx-kpi em{font-style:normal;font-size:14px;color:var(--cxm)}.cx-kpi em.up{color:#1D6B3D;font-weight:600}
+.cx-cols{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.cx-side{display:flex;flex-direction:column;gap:18px}
+/* attention */
+.cx-att{display:flex;align-items:center;gap:14px;padding:14px 12px 14px 14px;border-radius:14px;border:1px solid #EFECE6;margin-top:10px;position:relative}
+.cx-att::before{content:'';position:absolute;left:-1px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:#B9C1CC}
+.cx-att.red::before{background:#C4321F}.cx-att.amber::before{background:#D88A1C}
+.cx-attmain{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.cx-attw{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cx-attn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cx-attn b{font-size:16px}
+.cx-attk{font-weight:500}.cx-attm{color:var(--cxm);font-size:14px}
+.cx-acts{display:flex;gap:8px;flex-wrap:wrap}.cx-acts.end{justify-content:flex-end;margin-top:10px}.cx-acts.col{flex-direction:column;width:100%;margin:16px 0}.cx-acts.col .cx-btn{width:100%}
+.cx-done{display:flex!important;align-items:center;gap:10px;width:100%;padding:8px 4px!important;border-radius:10px}
+.cx-done span{flex:1}.cx-done em{font-style:normal;color:var(--cxm);font-size:14px}
+.cx-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px 10px;text-align:center;color:var(--cxm)}
+.cx-empty svg{width:28px;height:28px;color:#1D6B3D}.cx-empty b{color:#0D1626;font-size:16px}.cx-empty.sm{padding:14px 10px}
+.cx-ev{display:grid!important;grid-template-columns:50px 36px 1fr;align-items:center;gap:10px;width:100%;padding:10px 0!important;border-top:1px solid #F0EDE8!important}
+.cx-ev:first-of-type{border-top:0!important}
+.cx-ev time{font-weight:700;font-variant-numeric:tabular-nums}
+.cx-evi{width:36px;height:36px;border-radius:10px;background:#EEF3FB;color:#325EC1;display:grid;place-items:center}
+.cx-evw b{display:block}.cx-evw em{font-style:normal;color:var(--cxm);font-size:14px}
+.cx-tm{display:flex;align-items:center;gap:12px;padding:8px 0}
+.cx-tm span{flex:1;min-width:0}
+.cx-tm i{font-style:normal;font-size:13px;color:var(--cxm);white-space:nowrap}.cx-tm i.on{color:#1D6B3D;font-weight:600}.cx-tm i.on::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#2E9E5B;margin-right:6px}
+/* patients table */
+.cx-tools{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.cx-seg{display:flex;background:#EDEAE4;border-radius:12px;padding:4px;gap:2px}
+.cx-seg button{height:36px;padding:0 14px!important;border-radius:9px;font-weight:600;color:#3B4452}
+.cx-seg button span{color:var(--cxm);font-weight:500;margin-left:4px}
+.cx-seg button.on{background:#fff;box-shadow:var(--cxs);color:#0D1626}
+.cx-tbl{padding:6px 8px}
+.cx-tr{display:grid!important;grid-template-columns:minmax(220px,1.6fr) 1.1fr .8fr .9fr 1fr .8fr;align-items:center;gap:14px;width:100%;padding:12px 12px!important;border-top:1px solid #F0EDE8!important;border-radius:0}
+.cx-tr:hover:not(.cx-thd){background:#FAF9F6}
+.cx-thd{font-size:13px;color:var(--cxm);font-weight:600;border-top:0!important;padding:10px 12px!important}
+.cx-pn{display:flex;align-items:center;gap:12px;min-width:0}
+.cx-prog em{display:block;font-style:normal;font-size:14px;margin-bottom:6px}
+.cx-prog i,.cx-adh i,.cx-progbig i{display:block;height:6px;border-radius:3px;background:#EEF0F3;overflow:hidden}
+.cx-prog i b,.cx-adh i b,.cx-progbig i b{display:block;height:100%;background:#325EC1;border-radius:3px}
+.cx-adh i b{background:#2E9E5B}.cx-adh i b.lo{background:#D88A1C}
+.cx-adh b{display:block;font-size:15px;margin-bottom:6px}
+.cx-num{font-variant-numeric:tabular-nums;font-weight:600}
+/* patient */
+.cx-crumb{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--cxm)}
+.cx-crumb button{display:flex;align-items:center;gap:4px;color:#325EC1;font-weight:600;height:36px}
+.cx-crumb b{color:#0D1626}
+.cx-pgrid{display:grid;grid-template-columns:280px 1fr 300px;gap:18px;align-items:start}
+.cx-prof{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 20px}
+.cx-big{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:12px;box-shadow:0 0 0 4px #fff,0 0 0 5px #E7E4DE}
+.cx-prof h1{margin:0;font-size:22px}.cx-prof>p{margin:2px 0 10px;color:var(--cxm)}
+.cx-progbig{width:100%;margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px;text-align:left}
+.cx-progbig span:last-of-type{color:var(--cxm)}.cx-progbig i{grid-column:1/3;height:8px}
+.cx-dl{width:100%;margin:4px 0 0;text-align:left;display:grid;grid-template-columns:1fr;border-top:1px solid #F0EDE8;padding-top:12px}
+.cx-dl dt{font-size:13px;color:var(--cxm);margin-top:10px}.cx-dl dd{margin:2px 0 0;display:flex;align-items:center;gap:6px}
+.cx-dl dd svg{width:16px;height:16px;color:var(--cxm)}
+.cx-center,.cx-right{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cx-ai{background:linear-gradient(135deg,#F4F7FD,#FBF8F3);border-color:#E3EAF7}
+.cx-ail{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#325EC1;font-size:14px}
+.cx-ail svg{width:16px;height:16px;fill:#325EC1;stroke:none}
+.cx-ai p{margin:6px 0 6px;font-size:16px}.cx-ai em{font-style:normal;color:var(--cxm);font-size:13px}
+.cx-note{display:flex;align-items:center;gap:8px;margin:-6px 0 0;color:var(--cxm);font-size:14px}
+.cx-rv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:12px;background:#FBFAF8;margin-top:8px}
+.cx-rvi{width:10px;height:10px;border-radius:50%;background:#8A94A3;flex:none}.cx-rv.red .cx-rvi{background:#C4321F}.cx-rv.amber .cx-rvi{background:#D88A1C}
+.cx-rvw{flex:1;min-width:200px}.cx-rvw b{display:block}.cx-rvw em{font-style:normal;color:var(--cxm);font-size:14px}
+.cx .cx-chart{width:100%;height:auto;display:block;fill:initial;stroke:none}
+.cx-leg{display:flex;align-items:center;gap:6px;color:var(--cxm);font-size:13px}
+.cx-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:8px}.cx-leg i.s{background:#325EC1}.cx-leg i.d{background:#8C7BD6}.cx-leg i.t{background:#EEF3FB;border:1px solid #C9D6EE}
+.cx-wk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
+.cx-wk>div{background:#FBFAF8;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.cx-wk b{font-size:22px}.cx-wk small{font-size:14px;color:var(--cxm);font-weight:500}.cx-wk em{font-style:normal;color:var(--cxm);font-size:14px}
+.cx-wki{width:32px;height:32px;border-radius:10px;background:#EEF3FB;color:#325EC1;display:grid;place-items:center;flex:none}.cx-wki svg{width:18px;height:18px}
+.cx-tlh{font-size:14px;color:var(--cxm);margin:16px 0 4px}
+.cx-tl{list-style:none;margin:0;padding:0}
+.cx-tl li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:8px 0;position:relative}
+.cx-tl li+li::before{content:'';position:absolute;left:13px;top:-8px;height:16px;width:2px;background:#ECE9E3}
+.cx-tli{width:28px;height:28px;border-radius:50%;background:#F2F0EC;color:#4E5A6B;display:grid;place-items:center}.cx-tli svg{width:15px;height:15px}
+.cx-tl time{color:var(--cxm);font-size:14px;font-variant-numeric:tabular-nums}
+.cx-med{display:flex;align-items:center;gap:12px;padding:8px 0}.cx-med b{display:block}
+.cx-next{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#E3F4EA;color:#1D6B3D;font-weight:600;font-size:14px}
+.cx-nt{display:flex;gap:10px}.cx-nt b{font-size:14px}.cx-nt em{font-style:normal;color:var(--cxm);font-size:13px;margin-left:6px}.cx-nt p{margin:4px 0 0}
+.cx-comp{border-color:#C4D5F3}
+.cx-tpl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cx-tpl button{height:34px;padding:0 12px!important;border-radius:17px;background:#F2F0EC!important;font-size:14px;font-weight:500}
+.cx-tpl button:hover{background:#E9E6E0!important}
+.cx textarea{width:100%;box-sizing:border-box;border:1px solid #D5DBE5;border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;min-height:64px}
+/* inbox */
+.cx-inbox{display:grid;grid-template-columns:340px 1fr;padding:0;overflow:hidden;min-height:540px}
+.cx-thl{border-right:1px solid #F0EDE8;padding:8px}
+.cx-th{display:grid!important;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px!important;border-radius:12px}
+.cx-th.on{background:#EEF3FB}.cx-th:hover:not(.on){background:#FAF9F6}
+.cx-th span{min-width:0}.cx-th em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-th b{display:flex;align-items:center;gap:6px}.cx-th .dot{width:8px;height:8px;border-radius:50%;background:#325EC1}
+.cx-th time{color:var(--cxm);font-size:13px;align-self:start}
+.cx-conv{display:flex;flex-direction:column;min-width:0}
+.cx-convh{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #F0EDE8}
+.cx-convh span{flex:1}.cx-convh b{display:block}.cx-convh em{font-style:normal;color:var(--cxm);font-size:14px}
+.cx-msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px;background:#FCFBF9}
+.cx-bub{display:flex;gap:10px;align-items:flex-end;max-width:72%}
+.cx-bub p{margin:0;padding:12px 14px;border-radius:16px 16px 16px 4px;background:#fff;border:1px solid #EFECE6}
+.cx-bub em{display:block;font-style:normal;color:var(--cxm);font-size:13px;margin-top:4px}
+.cx-bub.c{align-self:flex-end;text-align:right}.cx-bub.c p{background:#325EC1;color:#fff;border:0;border-radius:16px 16px 4px 16px;text-align:left}
+.cx-compose{padding:14px 20px;border-top:1px solid #F0EDE8}
+.cx-cbox{display:flex;gap:10px;align-items:flex-end}.cx-cbox textarea{min-height:48px}
+/* responsive via container */
+@container (max-width:1280px){.cx-pgrid{grid-template-columns:260px 1fr}.cx-right{grid-column:1/3;display:grid;grid-template-columns:repeat(3,1fr)}}
+@container (max-width:1120px){.cx-cols{grid-template-columns:1fr}.cx-side{display:grid;grid-template-columns:1fr 1fr}.cx-kpis{grid-template-columns:repeat(2,1fr)}.cx-tr{grid-template-columns:minmax(200px,1.6fr) 1.1fr .8fr 1fr}.cx-tr>:nth-child(4),.cx-tr>:nth-child(6){display:none}}
+@container (max-width:900px){.cx{grid-template-columns:76px 1fr}.cx-logo{grid-template-columns:36px;justify-content:center;padding:0 0 14px}.cx-logo b,.cx-logo em,.cx-nav nav button span,.cx-shift,.cx-me span{display:none}.cx-nav{padding:16px 10px;align-items:center}.cx-nav nav button{justify-content:center;width:52px;padding:0!important;position:relative}.cx-nav nav button i{position:absolute;top:2px;right:0;min-width:18px;height:18px;font-size:11px;padding:0 5px}.cx-me{justify-content:center;padding-left:0;padding-right:0}.cx-pgrid{grid-template-columns:1fr}.cx-right{grid-column:auto;grid-template-columns:1fr}.cx-inbox{grid-template-columns:260px 1fr}.cx-top .cx-mut{display:none}.cx-body{padding:18px}}
+@container (max-width:640px){.cx{grid-template-columns:1fr;grid-template-rows:1fr auto}.cx-nav{order:2;flex-direction:row;padding:6px;border-right:0;border-top:1px solid var(--cxl);justify-content:space-around}.cx-logo,.cx-me{display:none}.cx-nav nav{flex-direction:row;justify-content:space-around;width:100%}.cx-nav nav button{width:56px;height:48px}.cx-top{padding:10px 14px}.cx-top .cx-btn{display:none!important}.cx-body{padding:16px 14px 24px}.cx-hello h1{font-size:24px}.cx-kpis{grid-template-columns:1fr 1fr;gap:10px}.cx-kpi b{font-size:26px}.cx-side{grid-template-columns:1fr}.cx-att{flex-direction:column;align-items:stretch}.cx-acts .cx-btn{flex:1}.cx-tr{grid-template-columns:1fr auto}.cx-tr>:nth-child(2),.cx-tr>:nth-child(3),.cx-tr>:nth-child(4),.cx-tr>:nth-child(6){display:none}.cx-thd{display:none!important}.cx-inbox{grid-template-columns:1fr}.cx-thl{border-right:0;border-bottom:1px solid #F0EDE8}.cx-bub{max-width:90%}.cx-wk{grid-template-columns:1fr 1fr 1fr;gap:8px}.cx-wk b{font-size:18px}.cx-hello{flex-wrap:wrap}.cx-tools{flex-direction:column}.cx-search{width:100%;box-sizing:border-box}.cx-seg{overflow:auto}}
+.m-care .po.pnarrow{display:block}
+
+.cx-acts.col .cx-btn{flex:none!important}
+.cx-top .cx-mut{white-space:nowrap}
+@container (max-width:1180px){.cx-top .cx-mut{display:none}}
+
+.ctm{text-align:center;padding:20px 18px 18px}.ctm .t{font-size:calc(19px*var(--k,1));font-weight:700;margin:12px 0 2px}.ctm .s{color:var(--mut)}
+.ctst{display:flex;justify-content:center}.ctst img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:0 -9px;box-shadow:0 2px 8px rgba(13,22,38,.12)}.ctst img:nth-child(1){position:relative;z-index:2;width:80px;height:80px;margin-top:-4px}
+.ctl{padding:4px 16px}.ctp{display:flex;align-items:center;gap:14px;padding:12px 0}.ctp+.ctp{border-top:1px solid var(--line)}
+.ctp img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ctp b{display:block;font-size:calc(18px*var(--k,1))}.ctp span{color:var(--mut);font-size:calc(16px*var(--k,1));line-height:1.35;display:block}
+.mav{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}.msgc .who span:first-child{gap:10px;font-weight:700}
+.mwho{display:flex;align-items:center;gap:12px;margin-bottom:4px}.mav.l{width:48px;height:48px}.mwho b{display:block;font-size:calc(18px*var(--k,1))}.mwho em{font-style:normal;color:var(--mut);font-size:calc(16px*var(--k,1));font-weight:500}
+.ctmini{display:inline-flex;vertical-align:middle;margin-right:10px}.ctmini img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-right:-8px}.ctmini img:last-child{margin-right:0}
+
+@container (max-width:900px){.cx-att{flex-wrap:wrap}.cx-att .cx-acts{width:100%;padding-left:62px}}
+@container (max-width:640px){.cx-att .cx-acts{padding-left:0}}
 </style></head><body>
 <div class="stage">
  <div class="side"><h1>Steadie</h1><p>Clickable prototype of the patient app. Start as a new patient on day 1, or explore a typical day in week 5.</p><button id="onb" type="button">First launch · Day 1</button> <button id="ptog" type="button" style="margin-top:8px">Show care team portal</button> <button id="fitb" type="button" aria-pressed="false" style="margin-top:8px">Fit to window</button> <button id="restart" type="button" style="margin-top:8px">Explore day 34</button>
@@ -403,7 +584,7 @@ function stats(){const b=S.bp,r=b&&S.revd&&S.revd['bp-'+b.time];
  const tile=(icn,lab,val,no,al)=>`<button type="button" class="card mt2 tap" data-a="bpDetail" aria-label="${al}"><span class="ml"><i aria-hidden="true">${icn}</i>${lab}</span><b${no?' class="no"':''}>${val}</b></button>`;
  const chip=!b?`<button type="button" class="addr tap" data-a="bpDetail">+ Add your first reading</button>`:(bpState(b)!='ok'||(r&&r.st=='fu')?`<div class="chiprow mxchip">${bpChip(b)}</div>`:'');
  return `<div class="mx2">${tile(IC_PULSE,'Pulse',b&&b.pulse||'–',!(b&&b.pulse),b&&b.pulse?`Pulse ${b.pulse} beats per minute. Open blood pressure`:'Pulse, no reading yet')}${tile(IC_GAUGE,'Pressure',b?b.sys+'/'+b.dia:'–',!b,b?`Pressure ${b.sys} over ${b.dia}. Open blood pressure`:'Pressure, no reading yet. Add your first reading')}</div>${chip}`}
-function msgCard(){return `<div class="card msgc tap" data-a="msgOpen" role="button" tabindex="0" aria-label="New message from Dr. Olena Koval"><div class="who"><span>${ic.chat}New message · Dr. Koval</span><span style="color:var(--mut);font-weight:500">${S.msg.time}</span></div><div class="ai clamp">${S.msg.text}</div></div>`}
+function msgCard(){return `<div class="card msgc tap" data-a="msgOpen" role="button" tabindex="0" aria-label="New message from Dr. Olena Koval"><div class="who"><span><img class="mav" src="people/a-koval.jpg" alt="">Dr. Olena Koval</span><span style="color:var(--mut);font-weight:500">${S.msg.time}</span></div><div class="ai clamp">${S.msg.text}</div></div>`}
 function remindCard(){return `<div class="card rcard"><div class="t" style="font-size:calc(19px*var(--k,1));margin:0">Turn on reminders?</div><div class="s">For medicines, walks and check-ins.</div><div class="two"><button class="btn sec" data-a="remind0:off">Not now</button><button class="btn pri" data-a="remind0:on">Turn on</button></div></div>`}
 function sosTip(){return S.sosTip?`<div class="tip" role="dialog" aria-label="About SOS"><b>In an emergency, tap SOS.</b><span>It calls 112 and tells your care team.</span><button class="btn2" data-a="tipOk" style="margin-top:10px;height:48px">Got it</button></div>`:''}
 function nowCard(){
@@ -469,7 +650,7 @@ walk:{q:'Can I walk today?',a:['Yes. Your plan has a 20-minute walk at 11:00 at 
  bp:{q:'Is 128/82 OK?',a:['It is within the target range your doctor set for you.','Keep measuring at the same time of day so the numbers are easy to compare.']},
  meto:{q:'Why do I take Metoprolol?',a:['It slows your heartbeat a little, so your heart does less work while it heals. Take it every morning after breakfast.','<b>Don’t stop it or change the dose on your own. Ask your doctor first.</b>']}};
 function V_ask(){const a=S.ask?Object.assign({},ANS[S.ask],S.ask=='other'?{q:S.askText}:{}):null;return sb()+hd('Ask','Answers from your care plan')+`<div class="lab">Try asking</div><div class="chips">${Object.keys(ANS).filter(k=>k!=S.ask&&k!='other').slice(0,2).map(k=>`<span class="qc" data-a="ask:${k}" role="button" tabindex="0">${ANS[k].q}</span>`).join('')}</div>`
- +(a?`<div class="me">${a.q}</div><div class="card ans"><div class="who">✦ Steadie</div>${a.a.map(p=>`<p>${p}</p>`).join('')}<div class="src">From your care plan, Dr. Olena Koval</div><div class="l" style="margin-top:8px" data-a="contact" role="button" tabindex="0">Contact your care team ›</div></div>`:`<div class="card"><div class="who">✦ Steadie</div><div class="ai">Ask me about your heart, your medicines or your walks. I answer from the plan your care team made for you.</div><div class="l" style="margin-top:10px" data-a="contact" role="button" tabindex="0">Contact your care team ›</div></div>`)
+ +(a?`<div class="me">${a.q}</div><div class="card ans"><div class="who">✦ Steadie</div>${a.a.map(p=>`<p>${p}</p>`).join('')}<div class="src">From your care plan, Dr. Olena Koval</div><div class="l" style="margin-top:8px" data-a="contact" role="button" tabindex="0"><span class="ctmini"><img src="people/a-koval.jpg" alt=""><img src="people/a-nurse-mia.jpg" alt=""><img src="people/a-physio-jonas.jpg" alt=""></span>Contact your care team ›</div></div>`:`<div class="card"><div class="who">✦ Steadie</div><div class="ai">Ask me about your heart, your medicines or your walks. I answer from the plan your care team made for you.</div><div class="l" style="margin-top:10px" data-a="contact" role="button" tabindex="0"><span class="ctmini"><img src="people/a-koval.jpg" alt=""><img src="people/a-nurse-mia.jpg" alt=""><img src="people/a-physio-jonas.jpg" alt=""></span>Contact your care team ›</div></div>`)
  +`<form class="inp" id="askf"><input id="askq" aria-label="Your question" placeholder="Ask about your heart or medicines" autocomplete="off"><button class="mic micb" type="button" aria-label="Speak">${ic.mic}</button><button class="mic sendb" type="submit" aria-label="Send">${ic.send}</button></form>`+disc()+tabs('ask')}
 function V_skip(){return sb()+`<div class="top">${backb('close',S.back=='plan'?'Plan':'Today')}${sosm()}</div><div class="h1">Skip this dose</div><div class="sub">Metoprolol 50 mg, 08:00</div><div style="margin:18px 20px 0;font-size:calc(19px*var(--k,1));font-weight:600">Why did you skip it?</div><div class="list">${REASONS.map((r,i)=>`<div class="li${i==S.skipSel?' on':''}" data-a="reason:${i}" role="radio" tabindex="0" aria-checked="${i==S.skipSel}"><i></i>${r}</div>`).join('')}</div><div class="foot"><div class="note">It will show as Skipped in your plan.</div><button class="btn pri" data-a="skipOk"${S.skipSel==null?' disabled style="opacity:.45"':''}>Skip this dose</button></div>`}
 function V_walkIntro(){const g=S.goal,st=g==20?[3,14,3]:[2,6,2];/*goal*/return sb()+`<div class="top">${backb('close',S.back=='plan'?'Plan':'Today')}${sosm()}</div><div class="h1">Today: ${g} min</div><div class="sub">From your care plan, Dr. Olena Koval</div>`
@@ -492,7 +673,10 @@ function V_chkSent(){return sb()+`<div class="top"><span></span>${sosm()}</div><
 function V_sos(){return sb()+`<div class="top"><button type="button" class="btn2" data-a="sosClose">Close</button></div><div class="h1 ctr" style="margin-top:40px">Need help now?</div><div class="sub ctr" style="margin:8px 32px 0">Call the emergency number. We will also tell your care team.</div><div class="callic">${ic.phone}</div><div class="foot"><button class="btn red" style="height:72px;border-radius:36px;font-size:calc(22px*var(--k,1))" data-a="sosCall">Call 112 now</button></div>`}
 function V_sosCall(){return sb()+`<div class="h1 ctr" style="margin-top:58px">Calling 112</div><div class="callic">${ic.phone}</div><div class="instr">Follow the dispatcher’s instructions.</div><div class="foot">${S.notified?`<div class="status">${ic.ck}Care team notified, 08:03</div>`:`<div class="status" style="color:#4E5A6B">Telling your care team…</div>`}<button class="btn out" style="margin-top:10px" data-a="sosClose">Back to the app</button></div>`}
 function V_profile(){const rows=[['Text size',KNAME[S.k]],['Reminders',S.remind=='on'?'On':'Off'],['Apple Watch','Connected'],['Language','English'],['Help','']];const rmRow=`<div class="li" data-a="rm" role="switch" tabindex="0" aria-checked="${!!S.rm}">Reduce motion<span class="sw${S.rm?' on':''}"></span></div>`;return sb()+hd('Profile',`Anna Weber · Day ${DAYN()} of recovery`)+`<div class="card" style="display:flex;align-items:center;gap:14px"><span class="prof" style="flex:none">${ic.user}</span><div><div class="t" style="font-size:calc(19px*var(--k,1));margin:0">Care team</div><div class="s">Dr. Olena Koval and the rehab nurses</div></div></div><div class="list set"><div class="li" data-a="textsize" role="button" tabindex="0">Text size<span>${rows[0][1]}${ic.chev}</span></div><div class="li" data-a="remindT" role="switch" tabindex="0" aria-checked="${S.remind=='on'}">Reminders<span class="sw${S.remind=='on'?' on':''}"></span></div>${rmRow}${rows.slice(2).map(r=>`<div class="li" data-a="soon" role="button" tabindex="0">${r[0]}<span>${r[1]}${ic.chev}</span></div>`).join('')}${MODE=='app'?`<div class="li" data-a="demoSheet" role="button" tabindex="0">Demo data<span>${ic.chev}</span></div>`:''}</div>`+disc()+tabs('profile')}
-function V_contact(){return sb()+`<div class="top">${backb('tab:ask','Ask')}${sosm()}</div><div class="h1">Contact your care team</div><div class="sub">Dr. Olena Koval and the rehab nurses</div><div class="card"><div class="t" style="font-size:calc(19px*var(--k,1))">They usually reply within one working day.</div><div class="s" style="margin-top:4px">For an emergency, use SOS.</div><button class="btn pri mt" data-a="sent:message">Send a message</button><button class="btn sec" data-a="sent:call">Ask for a call back</button></div>`+disc(1)}
+function V_contact(){const tm=[['koval','Dr. Olena Koval','Cardiologist','Leads your recovery plan'],['nurse-mia','Mia Schulz','Rehab nurse','Answers your messages'],['physio-jonas','Jonas Richter','Physiotherapist','Plans your walks']];
+ return sb()+`<div class="top">${backb('tab:ask','Ask')}${sosm()}</div><div class="scroll" style="top:96px;bottom:24px;padding-top:0"><div class="h1">Your care team</div><div class="sub">The people who follow your recovery</div>`
+ +`<div class="card ctm"><div class="ctst">${tm.map(t=>`<img src="people/a-${t[0]}.jpg" alt="">`).join('')}</div><div class="t">They usually reply within one working day.</div><div class="s">For an emergency, use SOS.</div><button class="btn pri mt" data-a="sent:message">Send a message</button><button class="btn sec" data-a="sent:call">Ask for a call back</button></div>`
+ +`<div class="card ctl">${tm.map(t=>`<div class="ctp"><img src="people/a-${t[0]}.jpg" alt=""><div><b>${t[1]}</b><span>${t[2]} · ${t[3]}</span></div></div>`).join('')}</div></div>`}
 function V_bp(){const f=S.bpf;return sb()+`<div class="top">${backb('bpDetail','Back')}${sosm()}</div><div class="h1">${f.edit?'Edit reading':'Log blood pressure'}</div><div class="sub">Type the numbers from your monitor.</div>`
  +`<div class="fld"><div class="fr"><label for="f_sys">Upper number<small>Systolic, mmHg</small></label><input id="f_sys" inputmode="numeric" maxlength="3" value="${f.sys??''}" aria-label="Upper number, systolic"></div><div class="fr"><label for="f_dia">Lower number<small>Diastolic, mmHg</small></label><input id="f_dia" inputmode="numeric" maxlength="3" value="${f.dia??''}" aria-label="Lower number, diastolic"></div><div class="fr"><label for="f_pul">Pulse<small>Optional, bpm</small></label><input id="f_pul" inputmode="numeric" maxlength="3" value="${f.pulse??''}"></div><div class="fr"><label for="f_time">Measured at</label><input id="f_time" type="time" value="${f.time}"></div></div>`
  +(f.err?`<div class="err" role="alert">${f.err}</div>`:'')+`<div class="foot"><button class="btn pri" data-a="bpSave">${f.edit?'Save changes':'Save'}</button></div>`}
@@ -514,55 +698,141 @@ function pItems(){const it=[];const nm='Anna Weber';
 const DEMO={d1:{who:'Markus Brandt',sub:'64 · Day 18 of 84 · Cardiac rehab after bypass surgery',plan:'Bisoprolol 5 mg every morning · Aspirin 100 mg every morning · Walks 15 min, pulse under 105'},d2:{who:'Lea Hoffmann',sub:'52 · Day 41 of 84 · Cardiac rehab after heart attack',plan:'Metoprolol 25 mg twice a day · Ramipril 2.5 mg every morning · Walks 25 min, pulse under 115'},d3:{who:'Peter Wolf',sub:'71 · Day 9 of 84 · Cardiac rehab after stent',plan:'Clopidogrel 75 mg every morning · Atorvastatin 40 mg every evening · Walks 20 min, pulse under 100'}};
 const PTPL=['Your blood pressure was a bit high this morning. Please measure again this evening, sitting quietly for 5 minutes first.','Thank you for logging. Your readings look fine. Keep going with your plan.','Please call the clinic today so we can talk about your medicines.'];
 const SEVL={red:'Urgent',amber:'Review today',grey:'For information'};
+const IMG=n=>`people/a-${n}.jpg`;
+const TEAM=[{n:'Dr. Olena Koval',r:'Cardiologist',img:'koval',st:'On shift'},{n:'Mia Schulz',r:'Rehab nurse',img:'nurse-mia',st:'On shift'},{n:'Jonas Richter',r:'Physiotherapist',img:'physio-jonas',st:'Back at 13:00'}];
+const PAT={
+ anna:{who:'Anna Weber',age:58,cond:'After heart attack',img:'p-weber',bp:null,adh:92,last:'Today',since:'28 Oct',phone:'+49 30 5550 1842'},
+ d1:{who:'Markus Brandt',age:64,cond:'After bypass surgery',img:'p-brandt',day:18,bp:'134/86',adh:78,last:'3 days ago',since:'14 Nov',phone:'+49 30 5550 2291'},
+ d2:{who:'Lea Hoffmann',age:52,cond:'After heart attack',img:'p-hoffmann',day:41,bp:'118/76',adh:95,last:'Yesterday',since:'22 Oct',phone:'+49 30 5550 7710'},
+ d3:{who:'Peter Wolf',age:71,cond:'After stent',img:'p-wolf',day:9,bp:'142/88',adh:88,last:'Yesterday',since:'23 Nov',phone:'+49 30 5550 4408'},
+ d4:{who:'Helga Lang',age:69,cond:'After valve surgery',img:'p-lang',day:56,bp:'126/78',adh:97,last:'Mon',since:'7 Oct',phone:'+49 30 5550 3356'},
+ d5:{who:'Thomas Keller',age:66,cond:'Heart failure',img:'p-keller',day:22,bp:'122/74',adh:90,last:'Mon',since:'10 Nov',phone:'+49 30 5550 6120'},
+ d6:{who:'Sabine Krause',age:61,cond:'After stent',img:'p-krause',day:63,bp:'119/77',adh:99,last:'Last week',since:'30 Sep',phone:'+49 30 5550 9034'},
+ d7:{who:'Jürgen Becker',age:55,cond:'After heart attack',img:'p-becker',day:5,bp:'131/84',adh:100,last:'Today',since:'27 Nov',phone:'+49 30 5550 1197'},
+ d8:{who:'Klaus Meyer',age:58,cond:'After bypass surgery',img:'p-meyer',day:77,bp:'124/80',adh:94,last:'Last week',since:'16 Sep',phone:'+49 30 5550 8862'}};
+const PMEDS={anna:[['Metoprolol 50 mg','Every morning after breakfast'],['Ramipril 5 mg','Every morning, 07:30']],d1:[['Bisoprolol 5 mg','Every morning'],['Aspirin 100 mg','Every morning']],d2:[['Metoprolol 25 mg','Twice a day'],['Ramipril 2.5 mg','Every morning']],d3:[['Clopidogrel 75 mg','Every morning'],['Atorvastatin 40 mg','Every evening']]};
+const PWALK={anna:'20 min, pulse under 110',d1:'15 min, pulse under 105',d2:'25 min, pulse under 115',d3:'20 min, pulse under 100'};
+const THREADS={d2:[{f:'p',t:'I felt a bit dizzy after the walk yesterday evening. It passed after I sat down.',at:'Yesterday, 19:12'}],d3:[{f:'c',t:'Peter, a shorter walk is fine this week. Try 10 minutes twice a day.',at:'Mon, 10:05',by:'Mia Schulz'},{f:'p',t:'Thank you, I will try the shorter walk.',at:'Mon, 11:40'}],d1:[{f:'c',t:'Markus, please call us if you have questions about Bisoprolol.',at:'Fri, 09:20',by:'Dr. Olena Koval'}]};
+const PIC={
+ home:'<svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>',
+ users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16 14.2c2.4.1 4 1.7 4.5 4.8"/></svg>',
+ chat:'<svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',
+ chart:'<svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>',
+ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>',
+ bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></svg>',
+ phone:'<svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 5 5.5 1.5 1.5 0 0 1 6.5 4z"/></svg>',
+ msg:'<svg viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>',
+ video:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="2"/><path d="m15.5 11 5-3v8l-5-3"/></svg>',
+ chev:'<svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+ pill:'<svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.6 8.6 4.8 6.8"/></svg>',
+ walk:'<svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m10 21 2-6 3 3v3M8 12l2.5-4.5h3L16 11l2.5 1M12.5 7.5 11 13"/></svg>',
+ watch:'<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3"/><path d="M9 6.5 9.5 3h5l.5 3.5M9 17.5l.5 3.5h5l.5-3.5"/></svg>',
+ note:'<svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 14h6"/></svg>',
+ spark:'<svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/></svg>'};
+const SEVC={red:'Urgent',amber:'Review today',grey:'For information'};
+function pDay(id){return id=='anna'?DAYN():PAT[id].day}
+function pBP(id){if(id!='anna')return PAT[id].bp;return S.bp?S.bp.sys+'/'+S.bp.dia:(D1()?'—':'128/82')}
+function av(id,size){const p=PAT[id];return `<span class="cx-av" style="--s:${size||40}px"><img src="${IMG(p.img)}" alt=""></span>`}
+function tav(t,size){return `<span class="cx-av" style="--s:${size||40}px"><img src="${IMG(t.img)}" alt=""></span>`}
+function chip(sev,txt){return `<span class="cx-chip ${sev}">${txt||SEVC[sev]}</span>`}
+function pOpen(items,id){return items.filter(x=>(id=='anna'?x.me:x.id==id)&&(!S.revd[x.id]||S.revd[x.id].st=='fu'))}
 function renderPortal(){save();const po=document.getElementById('po');if(!po||document.getElementById('pwrap').hidden)return;
  const items=pItems(),open=items.filter(x=>!S.revd[x.id]||S.revd[x.id].st=='fu'),done=items.filter(x=>S.revd[x.id]&&S.revd[x.id].st=='ok');
- const rvTxt=r=>r.st=='fu'?`Follow-up · ${r.at}, ${r.by}`:`Reviewed ${r.at} by ${r.by}`;
- const row=x=>`<button class="pq${S.pSel==x.id?' sel':''}" data-p="open:${x.id}"><i class="sv ${x.sev}" aria-label="${SEVL[x.sev]}"></i><span class="pw"><b>${x.who}</b><em>${x.kind} · ${x.text}</em></span><span class="pt">${S.revd[x.id]?rvTxt(S.revd[x.id]):(x.time=='Yesterday'?'Yesterday':(x.kind=='Blood pressure'?'Measured ':'')+x.time)}</span></button>`;
- let main;
- if(S.pView=='patient'){const sel=items.find(x=>x.id==S.pSel);const mine=items.filter(x=>x.me&&(!S.revd[x.id]||S.revd[x.id].st=='fu'));
-  const hist=(S.bpHist.length?S.bpHist:[]).slice(-6);
-  const pts=(D1()?[]:[[126,80],[131,84],[129,82],[127,81],[130,83],[128,82]]).slice(0,Math.max(0,6-hist.length)).map((v,i)=>({sys:v[0],dia:v[1],time:['Wed','Thu','Fri','Sat','Sun','Mon'][i]})).concat(hist.map(h=>Object.assign({},h)));
-  const W=236,H=120,X=i=>20+i*(W-40)/Math.max(1,pts.length-1),Y=v=>H-10-(v-90)/(160-90)*(H-20);
-  const chart=!pts.length?'<p class="pm" style="padding:30px 0;text-align:center">No readings yet</p>':`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Systolic blood pressure, last readings"><rect x="0" y="${Y(140)}" width="${W}" height="${Y(100)-Y(140)}" rx="8" fill="#EEF3FB"/><polyline fill="none" stroke="#325EC1" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.sys)).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.sys)}" r="${i==pts.length-1?6:4}" fill="${bpState(p)=='ok'?'#325EC1':'#B86A00'}" stroke="#fff" stroke-width="2"/>`).join('')}${pts.map((p,i)=>`<text x="${X(i)}" y="${H-0}" text-anchor="middle" font-size="11" fill="#4E5A6B">${p.time}</text>`).join('')}</svg>`;
-  const wk=D1()?{m:[S.med=='taken'?1:0,1],w:[S.walk=='done'?1:0,1],c:[S.chk=='done'?1:0,1],t:'Week 1 · day 1 of 7'}:{m:[S.med=='taken'?12:11,12],w:[S.walk=='done'?6:5,6],c:[S.chk=='done'?6:5,6],t:'Week 5 · day 6 of 7'};
-  main=`<div class="pbar"><button class="pback" data-p="queue">‹ Queue</button></div><div class="phead"><div><h2>Anna Weber</h2><p>58 · Day ${DAYN()} of 84 · Cardiac rehab after heart attack</p></div><div class="pbtns"><button class="pbtn2" data-p="msg">Message</button><button class="pbtn2" data-p="call">Call</button></div></div>`
-  +(S.pCompose?`<section class="pcard pcomp"><h3>Message to Anna</h3><div class="ptpl">${PTPL.map((t,i)=>`<button data-p="tpl:${i}">${t.split('.')[0]}</button>`).join('')}</div><textarea id="pmsg" rows="3" aria-label="Message to Anna" placeholder="Write a short, plain message"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="pbtn2" data-p="msgCancel">Cancel</button><button class="pbtn" data-p="msgSend">Send</button></div></section>`:'')+(S.msg?`<p class="pm" style="margin:0 0 10px">Last message sent ${S.msg.time} · ${S.msgRead?'read by Anna':'not read yet'}</p>`:'')+`<div class="pgrid"><section class="pcard"><h3>New for review <span class="cnt">${mine.length}</span></h3>${mine.length?mine.map(x=>`<div class="rv${S.pSel==x.id?' hl':''}"><i class="sv ${x.sev}"></i><div><b>${x.kind}</b><span>${x.text} · measured ${x.time}${S.revd[x.id]?' · '+rvTxt(S.revd[x.id]):''}</span></div><div class="pacts"><button class="pbtn2" data-p="fu:${x.id}"${S.revd[x.id]?' disabled':''}>${S.revd[x.id]?'Follow-up set':'Needs follow-up'}</button><button class="pbtn" data-p="rev:${x.id}">Mark as reviewed</button></div></div>`).join(''):'<p class="pm">Nothing new. All items are reviewed.</p>'}${Object.keys(S.revd).filter(k=>S.revd[k].st=='ok'&&items.find(x=>x.id==k&&x.me)).map(k=>{const x=items.find(y=>y.id==k);return `<div class="rv done"><i class="sv ok"></i><div><b>${x.kind}</b><span>${x.text} · ${rvTxt(S.revd[k])}</span></div></div>`}).join('')}</section>`
-  +`<section class="pcard"><h3>Blood pressure</h3>${chart}<p class="pm">Shaded: target 100–139 · Latest: ${S.bp?S.bp.sys+'/'+S.bp.dia+' at '+S.bp.time:'no readings yet'}</p></section>`
-  +`<section class="pcard"><h3>This week</h3><p class="pm" style="margin:-6px 0 8px">${wk.t}</p><div class="pst"><div><b>${wk.m.join('/')}</b><span>Medicines</span></div><div><b>${wk.w.join('/')}</b><span>Walks</span></div><div><b>${wk.c.join('/')}</b><span>Check-ins</span></div></div></section>`
-  +`<section class="pcard"><h3>Plan</h3><p class="pm">Metoprolol 50 mg every morning · Ramipril 5 mg every morning · Walks ${D1()?10:20} min, pulse under 110</p><p class="pm">${D1()?'Week 2: walks 12 min · approved':'Next week: walks 25 min · approved'}</p></section></div>`;
- } else if(S.pView=='patient2'&&DEMO[S.pSel]){const d=DEMO[S.pSel],x=items.find(y=>y.id==S.pSel),r=S.revd[S.pSel];
-  main=`<div class="pbar"><button class="pback" data-p="queue">‹ Queue</button></div><div class="phead"><div><h2>${d.who}</h2><p>${d.sub}</p></div><div class="pbtns"><button class="pbtn2" data-p="msg">Message</button><button class="pbtn2" data-p="call">Call</button></div></div>`
-  +(S.pCompose?`<section class="pcard pcomp"><h3>Message to ${d.who.split(' ')[0]}</h3><div class="ptpl">${PTPL.map((t,i)=>`<button data-p="tpl:${i}">${t.split('.')[0]}</button>`).join('')}</div><textarea id="pmsg" rows="3" aria-label="Message" placeholder="Write a short, plain message"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="pbtn2" data-p="msgCancel">Cancel</button><button class="pbtn" data-p="msgSend2">Send</button></div></section>`:'')
-  +`<div class="pgrid"><section class="pcard"><h3>New for review <span class="cnt">${r&&r.st=='ok'?0:1}</span></h3><div class="rv${r&&r.st=='ok'?' done':' hl'}"><i class="sv ${r&&r.st=='ok'?'ok':x.sev}"></i><div><b>${x.kind}</b><span>${x.text} · ${x.time=='Yesterday'?'yesterday':x.time}${r?' · '+rvTxt(r):''}</span></div>${r&&r.st=='ok'?'':`<div class="pacts"><button class="pbtn2" data-p="fu:${x.id}"${r?' disabled':''}>${r?'Follow-up set':'Needs follow-up'}</button><button class="pbtn" data-p="rev:${x.id}">Mark as reviewed</button></div>`}</div></section><section class="pcard" style="grid-column:1/3"><h3>Plan</h3><p class="pm">${d.plan}</p></section></div>`;
- } else if(S.pView=='patients'){const st=id=>{const its=items.filter(x=>id=='anna'?x.me:x.id==id),o=its.filter(x=>!S.revd[x.id]||S.revd[x.id].st=='fu');return o.length?`${o.length} to review`:'Up to date'};
-  const rows=[['anna','Anna Weber','58 · Day '+DAYN()+' of 84 · after heart attack']].concat(Object.keys(DEMO).map(k=>[k,DEMO[k].who,DEMO[k].sub.replace('Cardiac rehab ','')]));
-  main=`<div class="phead"><div><h2>Patients</h2><p>${rows.length} in cardiac rehab</p></div></div><div class="plist">${rows.map(r=>`<button class="pq" data-p="pt:${r[0]}"><i class="sv grey" aria-hidden="true"></i><span class="pw"><b>${r[1]}</b><em>${r[2]}</em></span><span class="pt">${st(r[0])}</span></button>`).join('')}</div>`;
- } else if(S.pView=='messages'){
-  main=`<div class="phead"><div><h2>Messages</h2><p>Messages you sent to patients</p></div><div class="pbtns"><button class="pbtn" data-p="newmsg">New message to Anna</button></div></div><div class="plist">${S.msg?`<button class="pq" data-p="pt:anna"><i class="sv ${S.msgRead?'ok':'grey'}" aria-hidden="true"></i><span class="pw"><b>Anna Weber</b><em>${S.msg.text}</em></span><span class="pt">${S.msg.time} · ${S.msgRead?'Read':'Not read yet'}</span></button>`:'<p class="pm" style="padding:14px 16px">No messages yet.</p>'}</div>`;
- } else {
-  main=`<div class="phead"><div><h2>Review queue</h2><p>${open.length} to review · sorted by priority</p></div></div><div class="plist">${open.sort((a,b)=>['red','amber','grey'].indexOf(a.sev)-['red','amber','grey'].indexOf(b.sev)).map(row).join('')||'<p class="pm">All caught up.</p>'}</div>${done.length?`<h3 class="psub">Reviewed today</h3><div class="plist">${done.map(row).join('')}</div>`:''}`;
+ const sevOrd=x=>['red','amber','grey'].indexOf(x.sev);open.sort((a,b)=>sevOrd(a)-sevOrd(b));
+ const pid=x=>x.me?'anna':x.id;
+ const rvTxt=r=>r.st=='fu'?`Follow-up set · ${r.at}, ${r.by}`:`Reviewed ${r.at} by ${r.by}`;
+ const v=S.pView||'queue';const nav=v=='patient'||v=='patient2'?'patients':v;
+ const unread=(S.msg&&!S.msgRead?0:0)+(THREADS.d2?1:0);
+ const today=D1()?'Thursday, 29 October':'Tuesday, 1 December';
+ const act=(x)=>`<div class="cx-acts"><button class="cx-btn ghost" data-p="fu:${x.id}"${S.revd[x.id]?' disabled':''}>${S.revd[x.id]?'Follow-up set':'Needs follow-up'}</button><button class="cx-btn pri" data-p="rev:${x.id}">Mark as reviewed</button></div>`;
+ let main='';
+ if(v=='queue'){
+  const red=open.filter(x=>x.sev=='red').length,amb=open.filter(x=>x.sev=='amber').length;
+  const row=x=>{const id=pid(x),p=PAT[id];return `<div class="cx-att ${x.sev}"><button class="cx-attmain" data-p="pt:${id}">${av(id,48)}<span class="cx-attw"><span class="cx-attn"><b>${p.who}</b>${chip(x.sev)}</span><span class="cx-attk">${x.kind}: ${x.text}</span><span class="cx-attm">${p.age} · Day ${pDay(id)} of 84 · ${x.time=='Yesterday'?'yesterday':(x.kind=='Blood pressure'?'measured ':'')+x.time}${S.revd[x.id]?' · '+rvTxt(S.revd[x.id]):''}</span></span></button>${act(x)}</div>`};
+  main=`<div class="cx-hello"><div><h1>Good morning, Olena</h1><p>${today} · ${open.length?`${open.length} ${open.length==1?'patient needs':'patients need'} your review`:'Everyone is up to date'}</p></div></div>
+  <div class="cx-kpis"><div class="cx-kpi"><span>Need review</span><b>${open.length}</b><em>${red?red+' urgent · ':''}${amb} today</em></div><div class="cx-kpi"><span>Active patients</span><b>${Object.keys(PAT).length}</b><em>2 started this month</em></div><div class="cx-kpi"><span>Plan followed this week</span><b>91%</b><em class="up">↑ 3% vs last week</em></div><div class="cx-kpi"><span>Unread messages</span><b>${unread}</b><em>Oldest: yesterday, 19:12</em></div></div>
+  <div class="cx-cols"><section class="cx-card cx-grow"><header class="cx-ch"><h2>Needs attention</h2><span class="cx-mut">Sorted by priority</span></header>${open.map(row).join('')||`<div class="cx-empty">${PIC.check}<b>All caught up</b><span>New readings and check-ins will show here.</span></div>`}${done.length?`<header class="cx-ch sub"><h3>Reviewed today · ${done.length}</h3></header>${done.map(x=>{const id=pid(x),p=PAT[id];return `<button class="cx-done" data-p="pt:${id}">${av(id,32)}<span><b>${p.who}</b> · ${x.kind}</span><em>${rvTxt(S.revd[x.id])}</em></button>`}).join('')}`:''}</section>
+  <aside class="cx-side"><section class="cx-card"><header class="cx-ch"><h2>Today</h2><span class="cx-mut">${D1()?'29 Oct':'1 Dec'}</span></header>
+   ${[['10:30','Call','Markus Brandt','Medicine review','d1',PIC.phone],['14:00','Video visit','Helga Lang','Week 8 check','d4',PIC.video],['16:30','Team huddle','Care team','Weekly patient round',null,PIC.users]].map(e=>`<button class="cx-ev" ${e[4]?`data-p="pt:${e[4]}"`:'data-p="soonp"'}><time>${e[0]}</time><span class="cx-evi">${e[5]}</span><span class="cx-evw"><b>${e[2]}</b><em>${e[1]} · ${e[3]}</em></span></button>`).join('')}</section>
+   <section class="cx-card"><header class="cx-ch"><h2>Care team</h2><span class="cx-mut">2 on shift</span></header>${TEAM.map(t=>`<div class="cx-tm">${tav(t,40)}<span><b>${t.n}</b><em>${t.r}</em></span><i class="${t.st=='On shift'?'on':''}">${t.st}</i></div>`).join('')}</section></aside></div>`;
+ } else if(v=='patients'){
+  const f=S.pFilter||'all',q=(S.pQ||'').toLowerCase();
+  const ids=Object.keys(PAT).filter(id=>{const o=pOpen(items,id).length;return (f=='all'||(f=='rev'?o:!o))&&(!q||PAT[id].who.toLowerCase().includes(q))});
+  const nrev=Object.keys(PAT).filter(id=>pOpen(items,id).length).length;
+  main=`<div class="cx-hello"><div><h1>Patients</h1><p>${Object.keys(PAT).length} in the 12-week cardiac rehab programme</p></div><button class="cx-btn pri" data-p="soonp">+ Add patient</button></div>
+  <div class="cx-tools"><div class="cx-seg">${[['all','All',Object.keys(PAT).length],['rev','Needs review',nrev],['ok','Up to date',Object.keys(PAT).length-nrev]].map(s=>`<button class="${f==s[0]?'on':''}" data-p="filt:${s[0]}">${s[1]} <span>${s[2]}</span></button>`).join('')}</div><label class="cx-search">${PIC.search}<input id="pq" placeholder="Search by name" value="${S.pQ||''}" aria-label="Search patients"></label></div>
+  <section class="cx-card cx-tbl"><div class="cx-tr cx-thd"><span>Patient</span><span>Programme</span><span>Blood pressure</span><span>Plan followed</span><span>Status</span><span>Last contact</span></div>
+  ${ids.map(id=>{const p=PAT[id],o=pOpen(items,id),d=pDay(id);const sev=o.length?o.sort((a,b)=>sevOrd(a)-sevOrd(b))[0].sev:null;return `<button class="cx-tr" data-p="pt:${id}"><span class="cx-pn">${av(id,40)}<span><b>${p.who}</b><em>${p.age} · ${p.cond}</em></span></span><span class="cx-prog"><em>Day ${d} of 84</em><i><b style="width:${Math.round(d/84*100)}%"></b></i></span><span class="cx-num">${pBP(id)}</span><span class="cx-adh"><b>${p.adh}%</b><i><b class="${p.adh<85?'lo':''}" style="width:${p.adh}%"></b></i></span><span>${sev?chip(sev,o.length+' to review'):chip('ok','Up to date')}</span><span class="cx-mut">${id=='anna'&&S.msg?'Today':p.last}</span></button>`}).join('')||'<div class="cx-empty"><b>No patients found</b></div>'}</section>`;
+ } else if(v=='patient'||v=='patient2'){
+  const id=v=='patient'?'anna':S.pSel,p=PAT[id],d=pDay(id),mine=pOpen(items,id),isA=id=='anna';
+  const hist=isA?(S.bpHist.length?S.bpHist:[]).slice(-6):[];
+  const base=isA?(D1()?[]:[[126,80],[131,84],[129,82],[127,81],[130,83],[128,82]]):({d1:[[128,82],[131,84],[136,87],[133,85],[138,88],[134,86]],d2:[[121,78],[119,77],[117,75],[120,77],[118,76],[118,76]],d3:[[136,85],[139,87],[141,88],[138,86],[143,89],[142,88]]}[id]||[[124,79],[122,78],[125,80],[123,78],[121,77],[122,78]]);
+  const pts=base.slice(0,Math.max(0,6-hist.length)).map((x,i)=>({sys:x[0],dia:x[1],time:['Wed','Thu','Fri','Sat','Sun','Mon'][i]})).concat(hist.map(h=>Object.assign({},h)));
+  const W=520,H=168,X=i=>34+i*(W-54)/Math.max(1,pts.length-1),Y=val=>H-22-(val-60)/(160-60)*(H-34);
+  const chart=!pts.length?'<div class="cx-empty sm"><b>No readings yet</b><span>Anna adds her first reading on day 1.</span></div>':`<svg class="cx-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Blood pressure, last 7 readings"><rect x="34" y="${Y(139)}" width="${W-54}" height="${Y(100)-Y(139)}" rx="6" fill="#EEF3FB"/><rect x="34" y="${Y(89)}" width="${W-54}" height="${Y(60)-Y(89)}" rx="6" fill="#F3F1FA"/>${[60,90,120,150].map(t=>`<text x="0" y="${Y(t)+4}" font-size="11" fill="#6B7380">${t}</text>`).join('')}<polyline fill="none" stroke="#325EC1" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((q,i)=>X(i)+','+Y(q.sys)).join(' ')}"/><polyline fill="none" stroke="#8C7BD6" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((q,i)=>X(i)+','+Y(q.dia)).join(' ')}"/>${pts.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.sys)}" r="${i==pts.length-1?6:4}" fill="${bpState(q)=='ok'?'#325EC1':'#B86A00'}" stroke="#fff" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(q.dia)}" r="3.5" fill="#8C7BD6" stroke="#fff" stroke-width="2"/><text x="${X(i)}" y="${H-4}" text-anchor="middle" font-size="11" fill="#6B7380">${q.time}</text>`).join('')}</svg>`;
+  const wk=isA?(D1()?{m:[S.med=='taken'?1:0,1],w:[S.walk=='done'?1:0,1],c:[S.chk=='done'?1:0,1],t:'Week 1 · day 1 of 7'}:{m:[S.med=='taken'?12:11,12],w:[S.walk=='done'?6:5,6],c:[S.chk=='done'?6:5,6],t:'Week 5 · day 6 of 7'}):{m:[Math.round(p.adh/100*12),12],w:[Math.min(6,Math.round(p.adh/100*6)),6],c:[Math.round(p.adh/100*6),6],t:'This week'};
+  const sum=isA?(D1()?'Anna started the programme today. She set up reminders and is learning to log her blood pressure.':(mine.length?`Anna is following most of her plan (${wk.m[0]} of 12 doses this week). ${mine.map(x=>x.kind.toLowerCase()).join(' and ')} need${mine.length==1?'s':''} your review today.`:'Anna is following her plan well this week. Blood pressure stays in her target range and her walks are getting longer.')):({d1:'Markus missed 2 doses of Bisoprolol since yesterday. His blood pressure is rising slowly over the last 5 days.',d2:'Lea reported dizziness after yesterday’s walk. Her blood pressure is in range and she follows her plan well.',d3:'Peter ended his walk early yesterday. His blood pressure is slightly above target this week.'}[id]||`${p.who.split(' ')[0]} follows the plan well. No open items.`);
+  const meds=PMEDS[id]||[['Bisoprolol 2.5 mg','Every morning'],['Atorvastatin 20 mg','Every evening']];
+  const tl=isA?[['Today',[S.med=='taken'&&['08:02','Took Metoprolol 50 mg',PIC.pill],['07:46','Morning check-in: feeling good',PIC.check],['07:42',`Blood pressure ${pBP('anna')} · pulse 62`,PIC.heart],['07:31','Took Ramipril 5 mg',PIC.pill]].filter(Boolean)],['Yesterday',[['19:04','Evening check-in: no symptoms',PIC.check],['11:24','Walk 20 min · average pulse 98',PIC.walk],['08:05','Took Metoprolol 50 mg',PIC.pill]]]]:[['This week',[['Yesterday',mine[0]?mine[0].kind+': '+mine[0].text:'Check-in: no symptoms',PIC.check],['Mon','Walk '+(PWALK[id]||'20 min').split(',')[0],PIC.walk],['Mon','Blood pressure '+p.bp,PIC.heart]]]];
+  const comp=S.pCompose?`<section class="cx-card cx-comp"><header class="cx-ch"><h2>Message to ${p.who.split(' ')[0]}</h2><span class="cx-mut">They see it on the Today screen</span></header><div class="cx-tpl">${PTPL.map((t,i)=>`<button data-p="tpl:${i}">${t.split('.')[0]}</button>`).join('')}</div><textarea id="pmsg" rows="3" aria-label="Message" placeholder="Write a short, plain message"></textarea><div class="cx-acts end"><button class="cx-btn ghost" data-p="msgCancel">Cancel</button><button class="cx-btn pri" data-p="${isA?'msgSend':'msgSend2'}">Send</button></div></section>`:'';
+  main=`<nav class="cx-crumb"><button data-p="nav:patients">${PIC.back}Patients</button><span>/</span><b>${p.who}</b></nav>
+  <div class="cx-pgrid"><aside class="cx-card cx-prof"><img class="cx-big" src="${IMG(p.img)}" alt="Photo of ${p.who}"><h1>${p.who}</h1><p>${p.age} · ${p.cond}</p>${mine.length?chip(mine.sort((a,b)=>sevOrd(a)-sevOrd(b))[0].sev,mine.length+' to review'):chip('ok','Up to date')}
+   <div class="cx-progbig"><span><b>Day ${d}</b> of 84</span><span>Week ${Math.ceil(d/7)} of 12</span><i><b style="width:${Math.round(d/84*100)}%"></b></i></div>
+   <div class="cx-acts col"><button class="cx-btn pri" data-p="msg">${PIC.msg}Message</button><button class="cx-btn ghost" data-p="call">${PIC.phone}Call</button></div>
+   <dl class="cx-dl"><dt>Phone</dt><dd>${p.phone}</dd><dt>Cardiologist</dt><dd>Dr. Olena Koval</dd><dt>Rehab nurse</dt><dd>Mia Schulz</dd><dt>In programme since</dt><dd>${isA&&D1()?'29 Oct':p.since}</dd><dt>Device</dt><dd>${PIC.watch}Apple Watch · synced ${isA?'07:42':'today'}</dd></dl></aside>
+  <div class="cx-center">${comp}<section class="cx-card cx-ai"><span class="cx-ail">${PIC.spark}Summary</span><p>${sum}</p><em>Written by Steadie from the last 7 days. Check before you act.</em></section>
+   ${isA&&S.msg?`<p class="cx-note">${PIC.msg}Your message sent ${S.msg.time} · ${S.msgRead?'read by Anna':'not read yet'}</p>`:''}
+   <section class="cx-card"><header class="cx-ch"><h2>New for review</h2><span class="cx-cnt">${mine.length}</span></header>${mine.length?mine.map(x=>`<div class="cx-rv ${x.sev}"><span class="cx-rvi"></span><span class="cx-rvw"><b>${x.kind}</b><em>${x.text} · ${x.time=='Yesterday'?'yesterday':x.time}${S.revd[x.id]?' · '+rvTxt(S.revd[x.id]):''}</em></span>${act(x)}</div>`).join(''):`<div class="cx-empty sm">${PIC.check}<b>Nothing new</b><span>${isA?'Anna’s readings and check-ins will show here.':'All items are reviewed.'}</span></div>`}</section>
+   <section class="cx-card"><header class="cx-ch"><h2>Blood pressure</h2><span class="cx-leg"><i class="s"></i>Systolic <i class="d"></i>Diastolic <i class="t"></i>Target</span></header>${chart}<p class="cx-mut sm">Target 100–139 / 60–89 · Latest ${pBP(id)}${isA&&S.bp?' at '+S.bp.time:''}</p></section>
+   <section class="cx-card"><header class="cx-ch"><h2>Activity</h2><span class="cx-mut">${wk.t}</span></header><div class="cx-wk">${[['Medicines',wk.m,PIC.pill],['Walks',wk.w,PIC.walk],['Check-ins',wk.c,PIC.check]].map(t=>`<div><span class="cx-wki">${t[2]}</span><b>${t[1][0]}<small> of ${t[1][1]}</small></b><em>${t[0]}</em></div>`).join('')}</div>
+   ${tl.map(g=>`<h3 class="cx-tlh">${g[0]}</h3><ol class="cx-tl">${g[1].map(e=>`<li><span class="cx-tli">${e[2]}</span><span>${e[1]}</span><time>${e[0]}</time></li>`).join('')}</ol>`).join('')}</section></div>
+  <aside class="cx-right"><section class="cx-card"><header class="cx-ch"><h2>Plan</h2><button class="cx-link" data-p="soonp">Edit</button></header>${meds.map(m=>`<div class="cx-med"><span class="cx-wki">${PIC.pill}</span><span><b>${m[0]}</b><em>${m[1]}</em></span></div>`).join('')}<div class="cx-med"><span class="cx-wki">${PIC.walk}</span><span><b>Walk ${(PWALK[id]||'20 min, pulse under 110').split(',')[0]}</b><em>Daily,${(PWALK[id]||', pulse under 110').split(',')[1]}</em></span></div><p class="cx-next">${isA?(D1()?'Week 2: walks 12 min · approved':'Next week: walks 25 min · approved'):'Next step reviewed weekly'}</p></section>
+   <section class="cx-card"><header class="cx-ch"><h2>Care team</h2></header>${TEAM.slice(0,isA?3:2).map(t=>`<div class="cx-tm">${tav(t,36)}<span><b>${t.n}</b><em>${t.r}</em></span></div>`).join('')}</section>
+   <section class="cx-card"><header class="cx-ch"><h2>Notes</h2></header><div class="cx-nt">${tav(TEAM[1],28)}<div><b>Mia Schulz</b><em>Mon, 16:20</em><p>${isA?'Anna asked about walking in cold weather. Suggested indoor walks this week.':'Called to check in. No concerns raised.'}</p></div></div></section></aside></div>`;
+ } else if(v=='messages'){
+  const th=S.pThread||'anna';const ann=S.msg?[{f:'c',t:S.msg.text,at:'Today, '+S.msg.time,by:'Dr. Olena Koval',rd:S.msgRead}]:[];
+  const list=[['anna',ann],['d2',THREADS.d2],['d3',THREADS.d3],['d1',THREADS.d1]];
+  const cur=th=='anna'?ann:THREADS[th]||[],p=PAT[th];
+  main=`<div class="cx-hello"><div><h1>Messages</h1><p>Short messages with your patients</p></div></div><section class="cx-card cx-inbox"><div class="cx-thl">${list.map(([id,m])=>{const last=m[m.length-1];const un=last&&last.f=='p'&&id=='d2';return `<button class="cx-th${th==id?' on':''}" data-p="th:${id}">${av(id,40)}<span><b>${PAT[id].who}${un?'<i class="dot" aria-label="Unread"></i>':''}</b><em>${last?(last.f=='c'?'You: ':'')+last.t:'No messages yet'}</em></span><time>${last?last.at.split(',')[0]:''}</time></button>`}).join('')}</div>
+  <div class="cx-conv"><header class="cx-convh">${av(th,40)}<span><b>${p.who}</b><em>${p.age} · Day ${pDay(th)} of 84 · ${p.cond}</em></span><button class="cx-btn ghost sm" data-p="pt:${th}">Open profile</button></header><div class="cx-msgs">${cur.length?cur.map(m=>`<div class="cx-bub ${m.f}">${m.f=='p'?av(th,28):''}<div><p>${m.t}</p><em>${m.f=='c'?(m.by||'You')+' · ':''}${m.at}${m.rd!=null?' · '+(m.rd?'Read':'Not read yet'):''}</em></div></div>`).join(''):`<div class="cx-empty sm">${PIC.chat}<b>No messages yet</b><span>Write to ${p.who.split(' ')[0]} below. The message shows on the Today screen.</span></div>`}</div>
+  <div class="cx-compose"><div class="cx-tpl">${PTPL.map((t,i)=>`<button data-p="tpl:${i}">${t.split('.')[0]}</button>`).join('')}</div><div class="cx-cbox"><textarea id="pmsg" rows="2" aria-label="Message to ${p.who}" placeholder="Write a short, plain message"></textarea><button class="cx-btn pri" data-p="${th=='anna'?'msgSendT':'msgSend2T'}">Send</button></div></div></div></section>`;
  }
- po.innerHTML=`<header class="ptop"><b>Steadie <span>Care team</span></b><span>Dr. Olena Koval · ${D1()?'Thu, 29 Oct':'Tue, 1 Dec'}</span></header><div class="pbody"><nav class="pnav"><button class="${['queue','patient','patient2'].includes(S.pView)?'on':''}" data-p="queue">Queue <span class="cnt">${open.length}</span></button><button class="${S.pView=='patients'?'on':''}" data-p="nav:patients">Patients</button><button class="${S.pView=='messages'?'on':''}" data-p="nav:messages">Messages</button></nav><main class="pmain">${main}</main></div>${S.ptoast?`<div class="ptoast" role="status">${S.ptoast}</div>`:''}`;
+ const navs=[['queue','Today',PIC.home,open.length],['patients','Patients',PIC.users,null],['messages','Messages',PIC.chat,unread||null],['sched','Schedule',PIC.cal,null],['rep','Reports',PIC.chart,null]];
+ po.innerHTML=`<div class="cx"><aside class="cx-nav"><div class="cx-logo"><span>${PIC.heart}</span><b>Steadie</b><em>Care Team</em></div><nav>${navs.map(n=>`<button class="${nav==n[0]?'on':''}" data-p="${n[0]=='queue'?'queue':(n[0]=='sched'||n[0]=='rep')?'soonp':'nav:'+n[0]}"${nav==n[0]?' aria-current="page"':''}>${n[2]}<span>${n[1]}</span>${n[3]?`<i>${n[3]}</i>`:''}</button>`).join('')}</nav>
+ <div class="cx-shift"><span class="cx-mut">On shift today</span><div class="cx-stack">${TEAM.map(t=>tav(t,32)).join('')}</div></div>
+ <div class="cx-me">${tav(TEAM[0],40)}<span><b>Dr. Olena Koval</b><em>Cardiologist</em></span></div></aside>
+ <div class="cx-main"><header class="cx-top"><label class="cx-search">${PIC.search}<input id="pq2" placeholder="Search patients" aria-label="Search patients" value=""></label><span class="cx-topr"><span class="cx-mut">${today}</span><button class="cx-ic" data-p="soonp" aria-label="Notifications">${PIC.bell}<i></i></button><button class="cx-btn pri" data-p="newmsg">New message</button></span></header><main class="cx-body">${main}</main></div></div>${S.ptoast?`<div class="ptoast" role="status">${S.ptoast}</div>`:''}`;
+ const q=po.querySelector('#pq');if(q){q.oninput=e=>{S.pQ=e.target.value;const pos=e.target.selectionStart;renderPortal();const n=po.querySelector('#pq');n.focus();n.setSelectionRange(pos,pos)}}
+ const q2=po.querySelector('#pq2');if(q2){q2.onkeydown=e=>{if(e.key=='Enter'){S.pQ=e.target.value;S.pView='patients';S.pFilter='all';renderPortal()}}}
 }
+function pToast(t,ms){S.ptoast=t;clearTimeout(pToast.t);pToast.t=setTimeout(()=>{S.ptoast=null;renderPortal()},ms||2600)}
 function pAct(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
- if(k=='open'){S.pSel=v;const x=pItems().find(y=>y.id==v);if(x&&x.me)S.pView='patient';else if(DEMO[v])S.pView='patient2';}
+ if(k=='open'){const x=pItems().find(y=>y.id==v);S.pCompose=false;if(x&&x.me){S.pView='patient';S.pSel=null}else{S.pSel=v;S.pView='patient2'}}
  else if(k=='pt'){S.pCompose=false;if(v=='anna'){S.pSel=null;S.pView='patient'}else{S.pSel=v;S.pView='patient2'}}
- else if(k=='nav'){S.pView=v;S.pSel=null;S.pCompose=false}
- else if(k=='newmsg'){S.pView='patient';S.pSel=null;S.pCompose=true}
- else if(k=='msgSend2'){const t=(document.getElementById('pmsg')||{}).value||'';if(!t.trim())return;S.pCompose=false;S.ptoast='Sent to '+DEMO[S.pSel].who+'.';setTimeout(()=>{S.ptoast=null;renderPortal()},2600)}
- else if(k=='queue'){S.pView='queue';S.pSel=null}
- else if(k=='fu'){S.revd[v]={st:'fu',at:'08:20',by:'Dr. Koval'};S.ptoast=DEMO[v]?'Marked for follow-up.':'Marked for follow-up. It stays in your queue.';setTimeout(()=>{S.ptoast=null;renderPortal()},2600);render();return}
- else if(k=='rev'){S.revd[v]={st:'ok',at:'08:20',by:'Dr. Koval'};S.ptoast=DEMO[v]?'Marked as reviewed.':'Marked as reviewed. Anna sees this in her app.';setTimeout(()=>{S.ptoast=null;renderPortal()},2600);render();return}
+ else if(k=='nav'){S.pView=v;S.pCompose=false;if(v!='patients')S.pSel=null}
+ else if(k=='filt'){S.pFilter=v}
+ else if(k=='th'){S.pThread=v}
+ else if(k=='newmsg'){S.pThread=S.pView=='patient2'&&S.pSel?S.pSel:S.pView=='patient'?'anna':(S.pThread||'anna');S.pView='messages';S.pCompose=false}
+ else if(k=='queue'){S.pView='queue';S.pSel=null;S.pCompose=false}
+ else if(k=='fu'){S.revd[v]={st:'fu',at:'08:20',by:'Dr. Koval'};pToast(v.startsWith('d')?'Marked for follow-up.':'Marked for follow-up. It stays in your list.');render();return}
+ else if(k=='rev'){S.revd[v]={st:'ok',at:'08:20',by:'Dr. Koval'};pToast(v.startsWith('d')?'Marked as reviewed.':'Marked as reviewed. Anna sees this in her app.');render();return}
  else if(k=='msg'){S.pCompose=true}
- else if(k=='msgSend'){const t=(document.getElementById('pmsg')||{}).value||'';if(!t.trim())return;S.msg={text:t.trim(),time:'08:21'};S.msgRead=false;S.pCompose=false;S.ptoast='Sent. Anna sees it on her Today screen.';setTimeout(()=>{S.ptoast=null;renderPortal()},2600);render();return}
+ else if(k=='msgSend'||k=='msgSendT'){const t=(document.getElementById('pmsg')||{}).value||'';if(!t.trim())return;S.msg={text:t.trim(),time:'08:21'};S.msgRead=false;S.pCompose=false;pToast('Sent. Anna sees it on her Today screen.');render();return}
+ else if(k=='msgSend2'||k=='msgSend2T'){const t=(document.getElementById('pmsg')||{}).value||'';if(!t.trim())return;const id=k=='msgSend2'?S.pSel:S.pThread;S.pCompose=false;(THREADS[id]=THREADS[id]||[]).push({f:'c',t:t.trim(),at:'Today, 08:21',by:'Dr. Olena Koval'});pToast('Sent to '+PAT[id].who+'.')}
  else if(k=='msgCancel'){S.pCompose=false}
- else if(k=='tpl'){const el=document.getElementById('pmsg');if(el)el.value=PTPL[+v];return}
- else if(k=='call'||k=='soonp'){S.ptoast='Coming soon.';setTimeout(()=>{S.ptoast=null;renderPortal()},2000)}
+ else if(k=='tpl'){const el=document.getElementById('pmsg');if(el){el.value=PTPL[+v];el.focus()}return}
+ else if(k=='call'){pToast('Calling '+PAT[S.pView=='patient'?'anna':S.pSel].who+' opens your phone app in the full version.',3200)}
+ else if(k=='soonp'){pToast('Coming soon.',2000)}
  renderPortal()}
+
 function overlay(){
  if(S.overlay=='med')return `<div class="dim" data-a="dismiss"></div><div class="sheet" role="dialog" aria-label="Metoprolol 50 mg"><div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div class="l">Now, 08:00</div><div class="t" style="font-size:calc(24px*var(--k,1))">Metoprolol 50 mg</div><div class="s">1 tablet after breakfast</div></div><span class="cap" style="position:static;flex:none"></span></div><div class="l" style="margin:10px 0 14px" data-a="why" role="button" tabindex="0">Why do I take this? ›</div><button class="btn pri" data-a="took">I took it</button><button class="btn sec" data-a="remind">Remind me in 30 min</button><button class="btn out" data-a="skip">Skip this dose</button></div>`;if(S.overlay=='menu'){const onPlan=S.scr=='plan';return `<div class="dim" data-a="dismiss"></div><div class="menu" style="right:${onPlan?32:26}px;top:${onPlan?330:592}px"><div class="mi" data-a="skip" role="button" tabindex="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D1626" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Log as skipped</div></div>`}
  if(S.overlay=='urgent')return `<div class="dim"></div><div class="sheet"><div class="grab"></div><h3>Is it happening now?</h3><p>If you have chest pain, pressure or severe shortness of breath right now, call 112. Don’t wait for your care team.</p><button class="btn red" data-a="sosCall">Call 112 now</button><button class="btn out" data-a="passed">No, it has passed</button></div>`;
- if(S.overlay=='msg')return `<div class="dim" data-a="dismiss"></div><div class="sheet" role="dialog" aria-label="Message from Dr. Olena Koval"><div class="grab"></div><div class="who">Dr. Olena Koval · ${S.msg.time}</div><div class="ai" style="font-size:calc(19px*var(--k,1));line-height:1.4;margin:6px 0 14px">${S.msg.text}</div><button class="btn pri" data-a="readMsg">Got it</button><button class="btn sec" data-a="contact">Reply</button></div>`;
+ if(S.overlay=='msg')return `<div class="dim" data-a="dismiss"></div><div class="sheet" role="dialog" aria-label="Message from Dr. Olena Koval"><div class="grab"></div><div class="who mwho"><img class="mav l" src="people/a-koval.jpg" alt=""><span><b>Dr. Olena Koval</b><em>Cardiologist · ${S.msg.time}</em></span></div><div class="ai" style="font-size:calc(19px*var(--k,1));line-height:1.4;margin:6px 0 14px">${S.msg.text}</div><button class="btn pri" data-a="readMsg">Got it</button><button class="btn sec" data-a="contact">Reply</button></div>`;
  if(S.overlay=='remind')return `<div class="dim"></div><div class="sheet" role="dialog" aria-label="Turn on reminders"><div class="grab"></div><div class="t" style="font-size:calc(22px*var(--kh,1))">Turn on reminders?</div><div class="s" style="margin:4px 0 14px">We remind you when it is time for a medicine, a walk or your check-in. You can change this in Profile.</div><button class="btn pri" data-a="remind0:on">Turn on reminders</button><button class="btn sec" data-a="remind0:off">Not now</button></div>`;
  if(S.overlay=='demo')return `<div class="dim" data-a="dismiss"></div><div class="sheet" role="dialog" aria-label="Demo data"><div class="grab"></div><div class="t" style="margin:0 0 4px">Demo data</div><div class="s" style="margin-bottom:14px">Steadie is a design concept. All people and readings are made up.</div><button class="btn pri" data-a="demoNew">Start as a new patient</button><button class="btn sec" style="margin-top:10px" data-a="demo34">Show day 34 of recovery</button></div>`;
  if(S.overlay=='more')return `<div class="dim" data-a="dismiss"></div><div class="sheet" role="dialog" aria-label="More"><div class="grab"></div><div class="list" style="margin:0"><div class="li" data-a="tab:progress" role="button" tabindex="0">${ic.progress}Progress</div><div class="li" data-a="tab:profile" role="button" tabindex="0">${ic.userT}Profile</div></div><button class="btn out" style="margin-top:12px" data-a="dismiss">Close</button></div>`;
@@ -651,7 +921,7 @@ on('restart','click',()=>{day34();render()});
 on('onb','click',()=>{newPatient();render()});
 let FIT=false,NARROW=false,SHORT=false;
 function heartFit(){const hz=ph.querySelector('.tday .heart'),td=ph.querySelector('.tday');if(!td||ph.classList.contains('big')||ph.classList.contains('short'))return;{const pc=td.querySelector('.pcd');if(pc){let rows=[...pc.querySelectorAll('.prow')].reverse();const over=()=>td.scrollHeight>td.clientHeight+2||pc.scrollHeight>pc.clientHeight+1;while(over()&&rows.length){rows.shift().remove()}if(!pc.querySelector('.prow')){const nx=pc.querySelector('.pnext');if(nx)nx.remove()}}}if(hz){hz.style.visibility='';if(hz.clientHeight<56)hz.style.visibility='hidden'}if(td.scrollHeight>td.clientHeight+2){ph.classList.add('compact')}if(td.scrollHeight>td.clientHeight+2){ph.classList.remove('compact');ph.classList.add('short');bigLayout();if(hz)hz.style.visibility=''}}
-const LOCAL=['scr','back','overlay','toast','ptoast','pSel','pView','pCompose','bpf','skipSel','el','ask','sosBack','k','rm','sosTip','pop','rated','notified'];const SKEY='steadie-demo-v1';
+const LOCAL=['pThread','pFilter','pQ','scr','back','overlay','toast','ptoast','pSel','pView','pCompose','bpf','skipSel','el','ask','sosBack','k','rm','sosTip','pop','rated','notified'];const SKEY='steadie-demo-v1';
 function save(){if(MODE=='proto'||!S)return;try{const o={};for(const k in S)if(!LOCAL.includes(k))o[k]=S[k];localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}
 function loadShared(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o)Object.assign(S,o)}catch(e){}}
 window.addEventListener('storage',e=>{if(MODE=='proto'||e.key!==SKEY)return;loadShared();if(MODE=='app')render();else renderPortal()});
