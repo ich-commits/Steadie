@@ -1740,10 +1740,10 @@ body[data-reduced=true] *,body[data-reduced=true] *:before,body[data-reduced=tru
 #readerOpen{width:48px;letter-spacing:-.055em;padding:0;font-size:18px}
 #readerOpen b{font-weight:640}
 #readerOpen[data-active=true]{color:#204ba3;background:#eef3ff}
-body[data-view=patient] #readerOpen,#smallRestart{display:none}
+#smallRestart{display:none}
 @media(min-width:761px) and (max-width:1150px){.review .project small,.review .playback button>span{display:none}.review .playback button{width:48px;padding:0}}
 @media(max-width:760px){.review .project{display:none}.review{display:flex;justify-content:space-between}}
-@media(max-width:385px){body:not([data-view=patient]) #startover{display:none}body:not([data-view=patient]) #smallRestart{display:block;width:100%;font-size:16px;min-height:52px;margin-top:12px;border-radius:15px;border:1px solid #b3c0db;background:#fff;color:#1c4899;font-weight:610}}
+@media(max-width:385px){body #startover{display:none}body #smallRestart{display:block;width:100%;font-size:16px;min-height:52px;margin-top:12px;border-radius:15px;border:1px solid #b3c0db;background:#fff;color:#1c4899;font-weight:610}}
 .reader{width:min(462px,calc(100% - 24px));max-height:calc(100dvh - 28px);padding:clamp(16px,4vw,26px);background:#fff;border:0;border-radius:24px;color:var(--ink);letter-spacing:-.022em;margin:auto;box-shadow:0 28px 90px #0b224345;overscroll-behavior:contain;overflow:auto}
 .reader::backdrop{background:#13284677}
 .reader h2{font-size:1.65rem;letter-spacing:-.045em;font-weight:690;line-height:1.16}
@@ -1901,6 +1901,89 @@ body[data-view=patient] #readerOpen,#smallRestart{display:none}
  #po .cx-card.cx-prof .cx-progbig{flex-direction:column}
  #po .cx-card.cx-prof .cx-progbig i{width:100%;flex:0 0 8px}
 }
+
+#ph .riverside{position:relative;isolation:isolate;flex:1 0 176px;min-height:176px;max-height:240px;background:#f7e9cf;overflow:hidden;pointer-events:none}
+#ph .riverside svg{position:absolute;width:100%;height:100%;top:0;left:0;display:block}
+#ph .riverside:after{content:"";position:absolute;inset:0;background-image:var(--texture);background-size:132px;mix-blend-mode:soft-light;opacity:.52}
+#ph .v-walk .v-details p {color:#47566d;font-weight:490}
+#ph .v-walk .v-details p b{color:#243b61;font-weight:610}
+#ph .v-walk .v-details p span {color:#53698b;padding-inline:.22em}
+#ph .v-walk .v-details .v-titleline span{font-variant-numeric:tabular-nums;color:#364a6a}
+@container(max-height:785px){#ph .v-card .riverside{min-height:153px;flex-basis:153px}}
+@container(max-height:702px){#ph .v-card .riverside{min-height:136px;flex-basis:136px}}
+#ph.big .v-home:has(.undo-inline) .riverside{display:none}
+#ph.big .v-card .riverside{max-height:152px;min-height:142px;flex-basis:142px}
+#ph .v-card .riverside{min-height:max(130px,calc((100cqw - 2 * var(--pad)) * .4444))}
+#ph .v-walk .v-details{padding-top:16px}
+#ph .v-walk .v-details .v-cta{margin-top:11px}
+
+
+/* Comfortable reading at the smallest phone widths. */
+#ph>.tabs:not(.tabsL){grid-template-columns:1fr .85fr 1.37fr .8fr 1fr}
+#ph>.tabs .tab{font-size:16px;line-height:1.16;letter-spacing:-.032em;min-width:0}
+#ph>.tabsL .tab{font-size:clamp(16px,4.8cqw,20px)}
+#ph[data-scale="2"]>.tabsL .tab{font-size:clamp(18px,5.5cqw,23px)}
+#ph :is(.mrow .pill,.bubble small){font-size:calc(16px * var(--k));line-height:1.36;height:auto;white-space:normal;overflow-wrap:anywhere}
+#ph .v-rating .vnav>b{font-size:calc(18px * var(--k));letter-spacing:-.03em}
+#ph .v-rating .rate-pick i{border-radius:50%}
+#ph .v-rating .ps-meta{text-align:center}
+#ph .v-rating .rate-pick{min-height:61px}
+#ph .v-rating .ps-options{gap:5px}
+#ph .v-home:has(.v-message) .v-card{flex-grow:0}
+#ph .v-home>.v-message[aria-pressed=true]{outline:2px solid #4168bc}
+#ph:is([data-scale="1.5"],[data-scale="2"]) .v-home .v-cta svg{display:none}
+#ph:is([data-scale="1.5"],[data-scale="2"]) .v-home .v-cta{letter-spacing:-.035em;padding-inline:10px}
+#ph:is([data-scale="1.5"],[data-scale="2"]) .v-home .v-walk .v-details{padding-inline:14px}
+#ph[data-scale="2"] .v-home .v-dose .dose-pic{display:none}
+#ph[data-scale="2"] .v-home .v-dose .v-details{padding-top:16px}
+#ph[data-scale="2"] .v-home .v-titleline{gap:2px}
+#ph[data-scale="2"] .v-home .v-walk .v-details p span{padding-inline:0}
+#ph[data-scale="2"] .v-home .v-walk .v-details p{font-size:calc(16px * var(--k))}
+#ph .v-rating .v-back{white-space:normal;flex-wrap:nowrap}
+#ph .v-rating .v-back svg{flex:none}
+@container (max-height:714px){
+ #ph[data-scale="2"] .v-home .riverside,#ph[data-scale="1.5"] .v-home:has(.v-message) .riverside{display:none}
+ #ph[data-scale="2"] .v-home .v-walk{flex:0 0 auto}
+ #ph[data-scale="2"] .v-home .v-details{padding-block:14px}
+ #ph[data-scale="2"] .v-home .v-cta{margin-top:6px}
+ #ph[data-scale="2"] .v-home{gap:10px}
+ #ph[data-scale="2"] .v-home .vhdr h1{font-size:34px}
+ #ph.big .v-home .v-card .v-time{flex-wrap:wrap;column-gap:4px}
+ #ph.big .v-home .undo-inline{padding:10px 14px;gap:7px}
+}
+@container(max-width:364px){
+ #ph .tabs:not(.tabsL){padding-inline:2px}
+ #ph .tabs:not(.tabsL) .tab{letter-spacing:-.045em}
+ #ph[data-scale="2"] .v-home .v-walk .v-details{padding-inline:12px}
+ #ph.big .v-home:has(.undo-inline) .v-walk .v-details{gap:1px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-reduced=false] #ph .dose-pic.lit-once:after,body[data-reduced=false] #ph .v-night.lit-once:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side,#fff8e8b8 6%,#ffda7100 97%);opacity:0;animation:lightOnceV 1.25s ease-in-out both}
+ #ph .v-night{position:relative}
+ body[data-reduced=false] #ph .v-night.lit-once:after{background:radial-gradient(closest-side,#ffffff91,#aff0ff00)}
+ body[data-reduced=false] #ph .v-night.lit-once svg{animation:nightOnceV 1s ease-out both}
+ body[data-reduced=false] #ph .v-finished>img.lit-once{animation:nightOnceV .65s ease-out both}
+ body[data-reduced=false] #ph .calm-check{animation:inkOnceV .37s cubic-bezier(.24,.66,.4,1) both}
+ body[data-reduced=false] #ph rect.calm-goal{animation:lightMarkV .42s ease-in-out var(--glow-delay) both}
+ body[data-reduced=false] :is(#po,#ph) .calm-focus{animation:colorConfirmV .46s ease-out both}
+}
+@keyframes lightOnceV{0%,100%{opacity:0}40%{opacity:.42}}
+@keyframes nightOnceV{from{opacity:.68}to{opacity:1}}
+@keyframes inkOnceV{from{stroke-dasharray:32;stroke-dashoffset:32}to{stroke-dasharray:32;stroke-dashoffset:0}}
+@keyframes lightMarkV{0%,100%{opacity:.27}50%{opacity:.9}}
+@keyframes colorConfirmV{0%{box-shadow:0 0 0 3px #5681d25c}100%{box-shadow:0 0 0 0 #5681d200}}
+
+
+#ph .v-evening .v-details{margin:auto 0}
+#ph .v-evening .twilight{background:#53698e}
+#ph .v-evening .twilight svg{width:100%;height:100%}
+#ph[data-scale="2"].short .v-evening .twilight{display:none}
+@media(prefers-reduced-motion:no-preference){
+ body[data-reduced=false] #ph .twilight.lit-once .evening-lights{animation:windowV 1.55s ease-out both}
+ body[data-reduced=false] #ph .twilight.lit-once .sky-stars{animation:windowV 1.25s ease-in-out .18s both}
+}
+@keyframes windowV{0%{opacity:.24}100%{opacity:1}}
+
 </style><meta name="description" content="Interactive cardiac rehab design concept. All records, messages and calls are fictional."><!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -2034,6 +2117,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <button data-example="complete"><b>10 of 10 minutes</b><span>Anna reached her chosen goal. Check her record.</span></button>
   <button data-example="early"><b>10 of 20 minutes</b><span>Anna stopped early. Find her in For information.</span></button>
   <button data-example="message"><b>Care team message</b><span>Read the note and reply as Anna.</span></button>
+  <button data-example="evening"><b>Tonight’s questions</b><span>Review a sample check-in before saving it.</span></button>
   <button data-example="urgent"><b>Evening check-in</b><span>Inspect a simulated urgent entry and its context.</span></button>
  </div>
  <button id="smallRestart" type="button">Restart this example</button>
@@ -2315,7 +2399,7 @@ let lastScr=null;
 const TABS=['today','plan','progress','ask','profile'];
 const KS=[1,1.25,1.5,2];const KNAME={1:'Standard',1.25:'Large',1.5:'Larger',2:'Largest (200%)'};
 function go(s){S.overlay=null;S.scr=s;render()}
-let toastT;function undoToast(t){S.toast=`<span class="tro"><span>${t}</span><button type="button" class="tundo" data-a="undo">Undo</button></span>`;render();clearTimeout(toastT);toastT=setTimeout(()=>{if(document.activeElement?.dataset.a==='undo'&&document.activeElement.matches(':focus-visible'))return;S.toast=null;render()},6000)}
+let toastT;function undoToast(t){S.toast=`<span class="tro"><span>${t}</span><button type="button" class="tundo" data-a="undo">Undo</button></span>`;render();clearTimeout(toastT);/* Keep the dose correction available until the next task. */}
 function toast(t){S.toast=t;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},2600)}
 function startWalk(){runTimerV()} function finishWalk(){finishV()}
 function stopTimer(){if(timer){clearInterval(timer);timer=null}}
@@ -2379,6 +2463,186 @@ function day34(){stopTimer();init()}
 function newPatient(){day34();Object.assign(S,{scr:'ob1',day:1,planMinutes:10,remind:null,bp:null,bpHist:[],goal:10,refill:'none'})}
 let FIT=false,NARROW=false,SHORT=false;
 document.getElementById('po').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t&&!t.disabled)pAct(t.dataset.p)});
+/* Steadie • The river walk. All geometry is drawn here. There is no image layer or network request.
+   One illustration on Today. The choice screen and saved walk keep the measurable dial. */
+let riverSeen=false,riverFrame=0;
+const stNum=x=>+x.toFixed(2);
+function riverBackdrop(){
+ let seed=973;const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const n=stNum, many=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
+ const ellipse=(x,y,rx,ry,c,o=1)=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${c}" opacity="${n(o)}"/>`;
+ const linear=(key,cols,x=0)=>`<linearGradient id="river-${key}" x2="${x}" y2="1">${cols.map((c,i)=>`<stop offset="${n(i/(cols.length-1))}" stop-color="${c}" />`).join('')}</linearGradient>`;
+ const cypress=(x,y,size,c)=>`<g transform="translate(${n(x)} ${n(y)}) scale(${n(size)})" fill="${c}"><path d="M-2 0L-1-18Q-17-19-13-45C-14-65-7-107 0-110C8-110 14-66 13-48C18-24 9-16 1-18L2 0Z"/><path fill="#fff8de" opacity=".18" d="M-10-31Q-16-46-4-95L0-110Q-7-65-6-57L0-71Z"/></g>`;
+ const town=many(33,i=>{
+   const x=i*23-12,h=n(9+rand()*20),top=180-h;
+   return `<path fill="${['#a3c3d0','#acc9cf','#94b4c9','#bfcfd0'][i%4]}" d="M${x} 185V${top}l8-6h13l6 6v32Z"/><path fill="#f9e3c6" d="M${x} 179V${top}l8-6 8 6v27Z"/><path fill="#8faec4" d="M${x+4} ${top+4}h3v5h-3zM${x+10} ${top+4}h3v5h-3z"/>`
+ });
+ const far=many(77,()=>{const x=720*rand(),size=rand()*10+3;return ellipse(x,177-size*.5,size,size*(rand()+.8),'#84a6b6',.66)});
+ const waves=many(45,i=>{let y=n(197+rand()*48),x=n(rand()*738);return ellipse(x,y,rand()*24+3,.45+rand()*1.1,i%3?'#fff9df':'#6d9cbf',.22+rand()*.54)});
+ const light=many(14,i=>ellipse(236+rand()*21,194+i*3.8,5+rand()*22,rand()+.7,'#fffcdb',rand()*.56+.44));
+ const shrub=(x,y,r,c,shade)=>`<g>${ellipse(x,y,r,r*.82,c)}${many(16,i=>{let a=i/16*Math.PI;return ellipse(x+Math.cos(a)*r*.8,y-Math.sin(a)*r*.78,r*(.15+.15*rand()),r*(.13+.17*rand()),i>8?shade:c)})}</g>`;
+ const hedge=(x,y,r,c,s)=>`<g>${shrub(x,y,r,c,s)}${shrub(x+r*.92,y+5,r*.62,c,s)}${shrub(x-r*.84,y+2,r*.59,c,s)}</g>`;
+ const blade=(x,y,angle,scale,color)=>`<path transform="translate(${n(x)} ${n(y)}) rotate(${angle}) scale(${scale})" d="M0 0C-24-20-21-43 0-63C12-39 15-27 0 0Z" fill="${color}"/>`;
+ const blossoms=(x,y,size,side)=>`<g transform="translate(${x} ${y}) scale(${side*size} ${size})">${many(17,i=>blade(rand()*150,rand()*14-18,Math.round(-53+105*rand()),n(rand()*.8+.5),['#214858','#41746a','#37606a','#83a478','#578977'][i%5]))}${many(11,i=>{const x1=n(rand()*140),y1=n(-rand()*60-11);return `<path d="M${x1+8} 0Q${x1-4} ${y1*.5} ${x1} ${y1}" fill="none" stroke="#94ac7f" stroke-width="1.6"/>${ellipse(x1,y1,4,5,i%2?'#f6ab66':'#ffdd98')}`})}</g>`;
+ return `<defs>
+ ${linear('sky',['#9fceec','#dcecf0','#ffecd3'])}
+ ${linear('water',['#88b6ce','#bad9db','#e7e9d4'])}
+ ${linear('bank',['#bdd288','#90b67b','#5c987c'],.5)}
+ ${linear('path',['#f1c8a5','#ffedca','#f2d1ae'],.06)}
+ ${linear('coat',['#7298fd','#466fe6','#20439e'],.75)}
+ ${linear('sleeve',['#8faefe','#406de4','#3056c3'],.85)}
+ ${linear('jeans',['#364c7c','#172c58'],.7)}
+ <radialGradient id="rays"><stop stop-color="#ffdfa3"/><stop offset=".38" stop-color="#ffe6c9" stop-opacity=".88"/><stop offset="1" stop-color="#ffeddc" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path fill="url(#river-sky)" d="M0 0h720v211H0z"/><circle fill="url(#rays)" cx="242" cy="111" r="202"/><circle cx="242" cy="111" r="48" fill="#fffbda"/>
+ <g fill="#fffffa" opacity=".76"><path d="M26 95q15-12 40-9q20-38 63-15q31-7 43 15q28-2 34 9Z"/><path d="M450 67q15-12 51-10q38-38 77-11q31-3 45 13l47 8Z"/><path d="M280 100q12-7 31-6q13-17 34-12q15 1 24 11l41 7Z"/></g>
+ <path d="M0 142Q95 120 167 139T338 151Q374 148 420 132Q480 120 539 134Q621 111 720 114V192H0Z" fill="#c4d9d7"/>
+ <g fill="#729aba" opacity=".9"><path d="M476 174v-52h3l4-27 5 27h3v51Z"/><path d="M502 177v-39h4q11-26 20 0h5v37Z"/></g>
+ <g>${town}</g>${far}
+ <path d="M0 182Q330 175 720 182V251H0Z" fill="url(#river-water)"/>
+ <g fill="#7c9eba"><path d="M-10 166Q89 159 186 166V194h-12C163 164 107 164 92 194H71C58 165 6 166 1 194H-10ZM467 174Q586 160 730 167V195h-68C640 165 586 168 567 195H549C532 171 495 174 477 195H467Z"/></g>
+ ${waves}${light}
+ <g transform="translate(-74 -3) scale(.94)" fill="none" stroke="#526f89" stroke-width="2.8" stroke-linecap="round"><path d="M270 48q9-1 13 6 4-10 13-11M300 65q6-1 10 4q4-6 12-8M246 30q6 0 9 4 3-7 9-7"/></g>
+ <path d="M0 210Q193 259 464 222Q683 174 720 208V302H0Z" fill="url(#river-bank)"/>
+ ${cypress(566,219,.96,'#589387')}${cypress(602,215,1.29,'#3f827c')}${cypress(97,224,1.06,'#639780')}${cypress(127,222,.68,'#88ab7a')}
+ <path d="M0 241Q211 257 378 252T720 221V279H0Z" fill="#cad893"/>
+ <path d="M0 262C239 241 467 285 720 243V360H0Z" fill="url(#river-path)"/>
+ <path d="M0 266Q87 260 196 264T469 266Q228 262 75 286H0Z" fill="#e9ba93" opacity=".52"/>
+ <path d="M720 245Q574 273 448 268L573 275 508 283Q617 277 720 261Z" fill="#c2a083" opacity=".47"/>
+ <path d="M0 342Q182 321 385 348Q535 350 720 316V360H0Z" fill="#ccbb87"/>
+ <path d="M0 317Q210 349 345 352Q425 354 529 341L720 296V360H0Z" fill="#86ae73"/>
+ <path d="M0 360L0 327Q201 349 372 361ZM466 360Q667 327 720 315V360Z" fill="#67977b"/>
+ <path d="M645 238C642 167 671 123 659 49L682 0H710L688 85L717 45L720 54L683 119Q673 175 677 238Z" fill="#3b5f61"/>
+ <path d="M661 173Q652 119 539 33L586 38Q638 96 667 130M60 224Q66 165 42 113L0 76V47L48 92L37 20H55L72 138Q117 86 133 17L157 24Q127 95 79 168L82 239Z" fill="#416961"/>
+ ${hedge(27,12,98,'#3f806f','#659a6f')}${hedge(78,-12,83,'#72a26f','#91b96f')}
+ ${hedge(686,13,99,'#286760','#427f66')}${hedge(623,-43,87,'#689965','#92b268')}
+ ${hedge(717,88,63,'#377765','#599455')}
+ ${hedge(32,249,58,'#51897a','#6da46d')}${hedge(125,254,24,'#609b68','#99bd71')}${hedge(714,230,70,'#438275','#659d6e')}${hedge(585,245,30,'#76a85e','#afc975')}
+ <g fill="#5b955d"><path d="M113 81Q118 61 146 71Q141 90 113 81ZM102 101Q79 97 84 72Q105 82 102 101ZM595 83Q570 92 566 75Q588 66 595 83ZM611 93Q613 74 632 75Q633 90 611 93Z"/></g><path d="M0 245Q133 254 231 276Q49 253 0 289ZM720 205Q688 244 528 255Q631 245 720 258Z" fill="#8db568"/>
+ ${many(64,()=>ellipse(rand()*720,275+56*rand(),rand()*5+.7,.75,'#b78768',.26))}
+ ${blossoms(-8,381,1.06,1)}${blossoms(726,389,1.26,-1)}
+ ${blossoms(719,276,.7,-1)}${blossoms(-7,278,.55,1)}`;
+}
+
+function riverAnna(step){
+ const n=stNum, r=Math.PI*step,pace=Math.cos(r),swing=Math.sin(r),x=n(271+76*step),y=n(203-5*swing*swing);
+ const xy=([a,b])=>n(a)+','+n(b);
+ function leg(close){
+   const t=(step+(close?0:1))%2, planted=t<=1,u=t-1;
+   const ankleX=planted?38-76*t:-38-76*u+152*(u*u*(3-2*u))-5*Math.sin(Math.PI*u)**2;
+   const angle=planted?(-9*Math.max(0,1-t*7)+27*Math.max(0,t-.77)/.23):27*Math.cos(u*Math.PI)+9*Math.sin(u*Math.PI)+18*u**4;
+   const rot=angle*Math.PI/180;
+   const ankleY=317-y-10-Math.max(0,17*Math.sin(rot),-7*Math.sin(rot))-(planted?0:15*Math.sin(Math.PI*u)**2);
+   const len=Math.hypot(ankleX,ankleY),bend=Math.sqrt(Math.max(0,54.3**2-len*len*.25));
+   const kneeX=ankleX*.5+bend*ankleY/len,kneeY=ankleY*.5-bend*ankleX/len;
+   const hip=close?-4:4;
+   const tone=close?'url(#river-jeans)':'#13264a';
+   const p1=[hip-19,-7],p2=[hip+16,-4],k1=[kneeX-13,kneeY],k2=[kneeX+13,kneeY],end1=[ankleX-9,ankleY-4],end2=[ankleX+9,ankleY-5];
+   return `<g>
+   <g transform="translate(${n(ankleX)} ${n(ankleY)}) rotate(${n(angle)})">
+    <path d="M-7-20H7L5-1H-7Z" fill="${close?'#f4f4e9':'#d8e3ee'}"/>
+    <path d="M-9 7L-8 1Q-7-4-3-2L2-2Q4-7 9-4Q10 0 21 2Q26 4 24 8L20 10H-8Z" fill="${close?'#fffdf9':'#e3efff'}"/>
+    <path d="M-9 7Q15 10 25 6Q25 12 12 12L-9 11Z" fill="${close?'#4b6cc0':'#395183'}"/>
+    <path d="M-6-2L2 3L5 7H-9Z" fill="#7fa1e4"/><path d="M8-1L4 2M12 1L8 4" fill="none" stroke="#7393c8" stroke-width="1.45" stroke-linecap="round"/>
+   </g>
+   <path d="M${xy(p1)}Q${xy([hip-21,9])} ${xy(k1)} Q${xy([(k1[0]+end1[0])/2-5,(kneeY+ankleY)/2+3])} ${xy(end1)}L${xy(end2)}L${xy(k2)} Q${xy([kneeX+16,kneeY-3])} ${xy(p2)}Z" fill="${tone}"/>
+   ${close?`<path d="M-17 6Q${xy([kneeX-15,kneeY-3])} ${xy([kneeX-10,kneeY])}L${xy([ankleX-6,ankleY-7])}" fill="none" stroke="#7a90bf" stroke-width="1.6" opacity=".65"/>`:''}</g>`;
+ }
+ function arm(close){
+  const factor=(close?-1:1)*pace;
+  const direction=-.19+factor*.615;
+  const sx=close?0:14,sy=close?-65:-67;
+  const ex=sx+Math.sin(direction)*42,ey=sy+Math.cos(direction)*42;
+  const forearm=.52+factor*.75;
+  const wx=ex+Math.sin(forearm)*36,wy=ey+Math.cos(forearm)*36;
+  const d=`M${xy([sx,sy])}L${xy([ex,ey])}L${xy([wx,wy])}`;
+  return `<g>
+    <g transform="translate(${xy([wx,wy])}) rotate(${n(-forearm*180/Math.PI)})">
+    <path d="M-6-3L6-2Q7 3 10 7L10 15Q10 18 8 17L6 11L5 18Q0 22-4 18Q-8 16-6 8Z" fill="${close?'#efad7b':'#ce835f'}"/>
+    </g>
+    <path d="${d}" fill="none" stroke="${close?'#254ba7':'#193b8c'}" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${close?'url(#river-sleeve)':'#2854bc'}" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M${xy([sx-5,sy-4])}L${xy([ex-5,ey])}L${xy([wx-5,wy-1])}" fill="none" stroke="#b7d8ff" opacity="${close?.6:.2}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M${xy([wx-8,wy+4])}L${xy([wx+8,wy+4])}" transform="rotate(${n(-forearm*180/Math.PI)} ${xy([wx,wy])})" stroke="${close?'#234eaf':'#193b8c'}" stroke-linecap="round" stroke-width="5.5"/>
+    </g>`
+ }
+ return `<g transform="translate(${x} ${y})">
+  <ellipse cx="-5" cy="${318-y}" rx="${n(48+Math.abs(pace)*32)}" ry="6" fill="#705b51" opacity=".19"/>
+  <path d="M-32 ${317-y}l106 13 17-2-49-10Z" fill="#95725e" opacity=".12"/>
+  ${leg(false)}${arm(false)}${leg(true)}
+  <g transform="rotate(${n(-1+Math.sin(r)*1.2)})">
+  <path d="M1-105L21-109L19-97Q16-89 28-81L12-65L-7-79Q4-83 1-105Z" fill="#e8a077"/>
+  <path d="M7-104L22-101L18-86L8-81Z" fill="#be7153"/>
+  <path d="M-24-78Q-19-90-3-87L6-80Q13-76 22-86L26-84C34-72 37-57 33-46L29-32L30-5Q0 4-29-4L-22-37Z" fill="#fffdf5"/>
+  <path d="M25-82Q40-71 37-58C35-49 30-39 34-21L39-3L23-6Q31-48 25-82Z" fill="#2352b0"/>
+  <path d="M-30-80Q-14-88 10-84Q15-78 17-70Q21-45 17-32Q14-13 20-3Q-5 6-37-3Q-32-28-27-44Q-33-69-30-80Z" fill="url(#river-coat)"/>
+  <path d="M-37-3Q-11 5 20-3L22 4Q-6 13-39 4Z" fill="#2653b0"/>
+  <path d="M-31-40L-34-10L-4-18" fill="none" stroke="#234595" stroke-width="1.6"/>
+  <path d="M-3-81Q-24-99-36-83Q-47-68-32-58Q-23-66-11-66L9-80Z" fill="#315bbf"/>
+  <path d="M-37-63Q-30-77-15-75L8-81Q-6-95-23-93Q-39-89-37-63Z" fill="#678ff0"/>
+  <path d="M14-77Q23-61 17-36T20 0" fill="none" stroke="#c7deff" stroke-width="1.6"/>
+  <path d="M15-77L11-64" fill="none" stroke="#ddeaff" stroke-width="1.9" stroke-linecap="round"/>
+  <g transform="rotate(${n(-3+Math.cos(r*2)*1.6)} 5 -95)">
+   <path d="M-7-118C-8-138 20-146 28-130Q32-124 32-119L37-113L32-111C33-103 29-96 22-96L9-99Q-5-107-7-118Z" fill="#f0aa7d"/>
+   <path d="M-16-116Q-24-135-3-144Q23-156 32-133Q31-131 28-130Q19-125 14-115Q10-110 12-96Q-3-94-19-100Q-11-108-16-116Z" fill="#dab680"/>
+   <path d="M-12-130Q-5-150 20-142L5-134L19-137Q9-129 3-123Q-6-112-2-104Q-10-110-10-121Z" fill="#ffdd9e"/>
+   <path d="M-12-136Q-28-127-18-110Q-16-104-24-101Q-15-94 4-95Q-9-99-6-116Q-10-125-12-136Z" fill="#ac7548"/>
+   <path d="M-15-123Q-23-112-28-105Q-23-110-9-113" fill="#b27e49"/>
+   <path d="M-11-135Q5-153 22-141M-15-131Q-6-136 7-138M11-124Q3-114 8-104" stroke="#fff0c7" stroke-width="2" stroke-linecap="round" fill="none"/>
+   <ellipse cx="13" cy="-113" rx="4.4" ry="6" fill="#f4ac7d"/><circle cx="13" cy="-108" r="2.1" fill="#fffbe0"/>
+   <path d="M23-122Q27-124 30-122M26-104Q29-103 31-106" fill="none" stroke="#7a4731" stroke-width="1.5" stroke-linecap="round"/>
+   <ellipse cx="27.5" cy="-117" rx="1.25" ry="1.65" fill="#392e30"/>
+   <path d="M15-117L23-118M22-119Q30-121 33-119Q33-111 28-111Q22-111 22-119Z" fill="none" stroke="#473835" stroke-width="1.45"/>
+  </g>
+  ${arm(true)}
+  </g>
+ </g>`
+}
+const parkToday=()=>`<div class="riverside" aria-hidden="true"><svg viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice" focusable="false">${riverBackdrop()}<g class="river-person">${riverAnna(2)}</g></svg></div>`;
+function takeTwoSteps(){
+ cancelAnimationFrame(riverFrame);
+ const g=ph.querySelector('.river-person');
+ if(!g||riverSeen||S.overlay||view==='care'||document.hidden)return;
+ if(reduceV()||!g.getBoundingClientRect().width){riverSeen=true;return}
+ riverSeen=true;let start,previous=-1;
+ function pose(t){
+   if(!g.isConnected)return;
+   if(reduceV()||document.hidden){g.innerHTML=riverAnna(2);return}
+   if(!start)start=t;
+   const a=Math.min(1,(t-start)/2580),ease=a<.16?a*a/.32:a>.84?.84-(1-a)*(1-a)/.32:a-.08;
+   const at=2*ease/.84;
+   if(a===1||Math.abs(at-previous)>.001){g.innerHTML=riverAnna(at);previous=at}
+   if(a<1)riverFrame=requestAnimationFrame(pose)
+ }
+ g.innerHTML=riverAnna(0);riverFrame=requestAnimationFrame(pose)
+}
+
+
+/* Same river at dusk. The buildings and sky stay fixed. Only the warm window light changes. */
+function parkDusk(){
+ const wall=riverBackdrop().replace(/<circle fill="url\(#rays\)".*\/>/,'')
+  .replace(/<g transform="translate\(-74 -3\).*?<\/g>/,'')
+  .replace('#9fceec','#27376f').replace('#dcecf0','#667dbe').replace('#ffecd3','#f2ad9c')
+  .replace('opacity=".76"','opacity=".24"')
+  .replace('#88b6ce','#566eb0').replace('#bad9db','#8e9ec8').replace('#e7e9d4','#879ed0')
+  .replaceAll('#fffcdb','#ffdaaf').replace('#f1c8a5','#7587ba').replace('#ffedca','#d0bad1').replace('#f2d1ae','#8092c0');
+ const windows=Array.from({length:12},(_,i)=>{
+   const x=[171,194,217,240,263,286,332,355,378,424,447,470][i],y=160+(i%4)*2;
+   return `<rect x="${x}" y="${y}" width="4" height="6" rx="1"/><rect x="${x+7}" y="${y}" width="4" height="6" rx="1"/>`
+ }).join('');
+ const stars=[[264,83,2],[366,70,2],[193,46,2],[388,40,3],[438,82,2],[227,113,1.75],[532,76,2.2],[307,55,2],[410,110,1.55],[493,38,1.7],[328,93,1.7],[157,100,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+ return `${wall}<defs>
+ <linearGradient id="blue-hour" x2="0" y2="1"><stop stop-color="#293569" stop-opacity=".24"/><stop offset=".42" stop-color="#34427d" stop-opacity=".45"/><stop offset=".58" stop-color="#142f60" stop-opacity=".51"/><stop offset="1" stop-color="#121e47" stop-opacity=".78"/></linearGradient>
+ <radialGradient id="moonbeam"><stop stop-color="#ffedbc" stop-opacity=".42"/><stop offset="1" stop-color="#feb8ac" stop-opacity="0"/></radialGradient></defs>
+ <path fill="url(#blue-hour)" d="M0 0h720v360H0Z"/><circle fill="url(#moonbeam)" cx="320" cy="92" r="111"/>
+ <path d="M334 61A39 39 0 1 0 355 118A40 40 0 0 1 334 61" fill="#fff3d0"/>
+ <g class="evening-lights" fill="#ffdf9d">${windows}</g>
+ <g class="sky-stars" fill="#fff6de">${stars}<path d="M420 45Q419 55 411 56Q419 57 420 68Q421 57 430 56Q421 55 420 45M220 66Q219 74 213 75Q219 76 220 84Q221 76 227 75Q221 74 220 66"/></g>`;
+}
+function eveningToday(){
+ return `<div class="riverside twilight" aria-hidden="true"><svg viewBox="0 0 720 360" preserveAspectRatio="xMidYMid slice" focusable="false">${parkDusk()}</svg></div>`
+}
+
 /* Duration instrument. The selected target, recorded walk and ongoing timer use one scale. */
 const walkPerson=`<svg class="walk-person" viewBox="0 0 32 36" fill="none" aria-hidden="true"><circle cx="19" cy="4.5" r="3.5" fill="currentColor"/><path d="M4 18l4-6 6-2q3-1 5 1l4 5 5 1M16 11l-3 10 7 4 2 8M13 21l-4 7-6 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4"/></svg>`;
 function dialV(goal=planned(),value=goal,mode='planned',id='d'){
@@ -2484,17 +2748,17 @@ function homeV(){
  <h2>${medLabel()}</h2><p>${S.doseName?'From your care plan':'1 tablet after breakfast'}</p>
  ${bAction('took','I took it')}${bAction('medSheet',S.remindAt?'Reminder at '+S.remindAt+' · Dose options':'Dose options','v-text')}</div></section>`
  }else if(status==='walk'){
- main=`<section class="v-card v-walk">${scene()}<div class="v-details">
+ main=`<section class="v-card v-walk">${parkToday()}<div class="v-details">
  <div class="v-titleline"><h2>Morning walk</h2><span>${icoV.time}11:00</span></div>
- <p>Easy pace · From my care plan</p>
+ <p><b>${planned()} min</b><span> · </span>Easy pace</p>
  ${bAction('walkIntro','Choose a walk'+icoV.right)}</div></section>`
  }else if(status==='evening'){
- main=`<section class="v-card v-evening"><div class="v-night">${icoV.moon}</div><div class="v-details"><h2>Evening check-in</h2><p>19:00 · Two short questions</p>${bAction('chk1','Start check-in'+icoV.right)}</div></section>`
+ main=`<section class="v-card v-evening">${eveningToday()}<div class="v-details"><h2>Evening check-in</h2><p>19:00 · Two short questions</p>${bAction('chk1','Start check-in'+icoV.right)}</div></section>`
  }else{
  main=`<section class="v-card v-finished"><img src="done.png" alt=""><div class="v-details"><h2>${done()===TOTAL()?'All done for today':'Today’s record'}</h2><p>${done()} of ${TOTAL()} tasks complete.${S.walk==='early'?' Your partial walk is saved.':''}</p>${bAction('tab:plan','View my day'+icoV.right)}</div></section>`
  }
  const undo=un?`<div class="undo-inline" role="status"><span>${S.med==='taken'?'Dose taken at '+(S.doseAt||'08:02'):'Dose skipped'}</span>${bAction('undo','Undo','v-text')}</div>`:'';
- return `<div class="v-home state-${status}">${vHeader()}${hasMsg?messageBanner():''}${S.k>1||SHORT?undo:''}${main}${S.k>1||SHORT?'':undo}${planShort()}${hasMsg||un?bAction('bpDetail',icoV.pulse+' Open my readings','v-text v-read'):vitalStrip()}</div>`+tabs('today')+sosTip()
+ return `<div class="v-home state-${status}">${vHeader()}${hasMsg&&S.k<1.5?messageBanner():''}${S.k>1||SHORT?undo:''}${main}${S.k>1||SHORT?'':undo}${hasMsg&&S.k>=1.5?messageBanner():''}${planShort()}${hasMsg||un?bAction('bpDetail',icoV.pulse+' Open my readings','v-text v-read'):vitalStrip()}</div>`+tabs('today')+sosTip()
 }
 function planV(){
  const it=planItems(),cur=it.findIndex(x=>x[2]==='todo');
@@ -2521,7 +2785,7 @@ function walkIntroV(){
 function walkRunV(){
  const x=S.el,g=S.goal*60,progress=x/g;
  return `<div class="v-section v-running"><div class="vnav"><h1>My walk</h1>${sos()}</div>
- <p>${S.goal} min goal · Fast demo timer</p>
+ <p>${S.goal} min goal · Demo timer</p>
  <div class="timerV"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="126" stroke="#d7e4f8"/><circle id="varc" cx="140" cy="140" r="126" pathLength="100" stroke="#325ec1" stroke-linecap="round" stroke-dasharray="${progress*100} 100" transform="rotate(-90 140 140)"/></svg>
  <div><b id="vtime">${fmt(x)}</b><span id="vphase"></span></div></div>
  <div class="v-run-sub"><div>${icoV.pulse}<b id="vpulse"></b><span>Demo pulse</span></div><div>${icoV.time}<b id="vleft"></b><span>Remaining</span></div></div>
@@ -2531,12 +2795,15 @@ function walkRunV(){
 function tickV(){
  let v=ph.querySelector('#vtime');if(!v)return;
  const split=Math.min(S.goal>=20?3:2,Math.floor(S.goal/3))*60;
- let g=S.goal*60,secs=Math.min(S.el,g);v.textContent=fmt(secs);
- ph.querySelector('#varc').setAttribute('stroke-dasharray',100*(reduceV()?Math.floor(secs/60)*60:secs)/g+' 100');
+ let g=S.goal*60,secs=Math.min(S.el,g);
+ // The prototype advances one example minute per second. Do not flash ten numbers per second.
+ const display=S.paused?secs:Math.min(secs,Math.max(S.lastShown||0,Math.floor(secs/60)*60));S.lastShown=display;
+ if(v.textContent!==fmt(display))v.textContent=fmt(display);
+ ph.querySelector('#varc').setAttribute('stroke-dasharray',100*(reduceV()?display:secs)/g+' 100');
  ph.querySelector('#vphase').textContent=S.paused?'Paused':secs<split?'Warm up':secs>=g-split?'Cool down':'Easy pace';
- ph.querySelector('#vpulse').textContent=(Math.round(94+6*Math.sin(secs/90)))+' bpm';
- ph.querySelector('#vleft').textContent=fmt(g-secs);
- const line=ph.querySelector('#walkPrompt'),t=S.checkpoint?'10 minutes reached. Finish here or resume.':'';
+ const pulseText=Math.round(94+6*Math.sin(display/90))+' bpm';if(ph.querySelector('#vpulse').textContent!==pulseText)ph.querySelector('#vpulse').textContent=pulseText;
+ if(ph.querySelector('#vleft').textContent!==fmt(g-display))ph.querySelector('#vleft').textContent=fmt(g-display);
+ const line=ph.querySelector('#walkPrompt'),t=S.checkpoint?'10 minutes reached. Finish here or resume.':S.paused?'':'1 second here equals 1 minute of walking.';
  if(line.textContent!==t)line.textContent=t;
  document.getElementById('iosTime').textContent=currentTime().replace(/^0/,'')
 }
@@ -2555,8 +2822,16 @@ function finishV(){
  S.record={plan:S.inProgressPlan||planned(),goal:S.goal,seconds:secs,minutes:S.mins,time:atMinutes(11*60+Math.floor(secs/60)),rating:S.rated,status:S.walk};
  S.paused=false;S.checkpoint=false;delete S.revd.walk;
 }
-function walkRateV(){return `<div class="v-section v-rating">${vNav('walkSkipRate','Skip')}<h1>How did it feel?</h1><p>${minsText(S.el)} walked · ${S.goal} min goal</p>
- <div>${['Too easy','Just right','Too hard','I had to stop'].map((s,j)=>bAction('rate:'+j,s+ic.chev,'v-rating-btn')).join('')}</div></div>`}
+function walkRateV(){
+ const stopped=S.el<S.goal*60;
+ const options=['Too easy','Just right','Too hard','I had to stop'];
+ return `<div class="v-section v-rating">
+ <div class="vnav">${stopped?bAction('walkReturn',ic.back+'Back to walk','v-back'):'<b>My walk</b>'}${sos()}</div>
+ <h1>How did it feel?</h1><p>${minsText(S.el)} walked · ${S.goal} min goal</p>
+ <div role="group" aria-label="Optional walk rating" class="ps-stock ps-options">${options.map((s,j)=>bAction('rate:'+j,`<i>${S.rated===j?icoV.check:''}</i>${s}`,'ps-option check rate-pick',`aria-pressed="${S.rated===j}"`)).join('')}</div>
+ <p class="ps-meta">${S.rated==null?'You can save without a rating.':'You can change your answer before saving.'}</p></div>
+ <div class="foot">${bAction(S.rated==null?'walkSkipRate':'saveWalk','Save walk')}</div>`
+}
 function outcomeV(){
  const r=S.record,early=r.status==='early';
  const sub=early?'Your progress is saved. Your team can see your walking time.':r.goal!==r.plan?'You finished the shorter walk you chose. Your care plan stays the same.':'You reached your goal. Your walk is saved.';
@@ -3329,7 +3604,7 @@ function patientFeedback(a){
  }else if(a==='took'||a==='undo'){
    flashV(ph.querySelector(a==='took'?'.undo-inline':'.v-dose .v-cta'));
    announceV(a==='took'?'Dose recorded. Undo is available.':'Dose entry undone.');
- }else if(a==='walkSkipRate'||a.startsWith('rate:')){
+ }else if(a==='walkSkipRate'||a==='saveWalk'){
    flashV(ph.querySelector('.v-meter'));
    flashV(screenCRM.querySelector('.q-item[data-p="inspect:walk"],.q-record'),'choose');
    announceV('Walk saved. '+goalLine());
@@ -3489,7 +3764,7 @@ function initHandoffV(){
 
 /* One local session, two presentations. No server, credentials, storage keys or notifications. */
 const params=new URLSearchParams(location.search);
-const demoByName=['morning','walk','complete','early','message','urgent','choice','short','undo','afterUndo','sheet','inbox','worklist','record','openMsg','walktime','plan','schedule','reports','reply','patients','follow','mobileReview','settings','check','symptoms','help','newReply','assigned','activity','doseLarge','overview','scheduleAnna','reduced','mail','careEdit','patientChat','correct','marked'];
+const demoByName=['morning','walk','complete','early','message','urgent','choice','short','undo','afterUndo','sheet','inbox','worklist','record','openMsg','walktime','plan','schedule','reports','reply','patients','follow','mobileReview','settings','check','symptoms','help','newReply','assigned','activity','doseLarge','overview','evening','scheduleAnna','reduced','mail','careEdit','patientChat','correct','marked'];
 let currentDemo=demoByName.includes(params.get('demo'))?params.get('demo'):'walk';
 let view=['patient','care','both'].includes(location.hash.slice(1))?location.hash.slice(1):innerWidth>1000?'both':'patient';
 const assetMode=params.get('capture')||'', deck=document.getElementById('pwrap'), screenCRM=document.getElementById('po');
@@ -3508,7 +3783,7 @@ function layout(){
  let b=document.body.style;b.setProperty('--deviceW',w+'px');b.setProperty('--deviceH',h+'px');b.setProperty('--zoom',z);b.setProperty('--asideW',((w+28)*z+54)+'px');
  let once=NARROW;NARROW=w<350;SHORT=(naked?innerHeight-62:h)<710;
  document.querySelector('.modes [data-mode="both"]').hidden=narrow;
- if(once!==NARROW&&lastScr)drawPatient();
+ if(once!==NARROW&&lastScr)drawPatient();syncReadingV();
 }
 function chooseMode(v){
  view=v;if(!assetMode)try{history.replaceState(null,'','#'+view)}catch(err){}
@@ -3519,7 +3794,7 @@ function chooseMode(v){
  if(view!=='care')drawPatient();
 }
 function resetSession(id){
- currentDemo=id;stopTimer();clearTimeout(pAct.ringing);clearInterval(pAct.ti);clearTimeout(toastT);clearTimeout(pToast.t);drafts.clear();
+ riverSeen=false;quietSeenV.clear();currentDemo=id;stopTimer();clearTimeout(pAct.ringing);clearInterval(pAct.ti);clearTimeout(toastT);clearTimeout(pToast.t);drafts.clear();
  let initData=JSON.parse(startSnapshot);for(let [key,o] of Object.entries({PAT,PWALK,PMEDS,MEDS,THREADS,NOTES,EVENTS})){
  if(Array.isArray(o))o.splice(0,o.length,...initData[key]);
  else {for(let k of Object.keys(o))delete o[k];Object.assign(o,initData[key])}}
@@ -3538,12 +3813,12 @@ function resetSession(id){
  if(id==='reports')S.pView='rep';
  if(id==='patients')S.pView='patients';
  if(['choice','short'].includes(id)){S.scr='walkIntro';S.back='today';S.goal=id==='short'?10:20}
- if(['complete','early','urgent','record','inbox','worklist','walktime','plan','follow','mobileReview','reply','assigned','check','symptoms','newReply','patientChat','marked'].includes(id)){
+ if(['complete','evening','early','urgent','record','inbox','worklist','walktime','plan','follow','mobileReview','reply','assigned','check','symptoms','newReply','patientChat','marked'].includes(id)){
    S.goal=id==='complete'?10:20;S.inProgressPlan=20;S.rated=null;S.el=600;S.scr='walkDone';
    if(id==='walktime'){S.scr='walkRun';S.paused=true;S.checkpoint=true}else finishV();
    if(id==='complete'||id==='record')S.pView='patient';
    if(id==='early'&&document.body.dataset.view==='both'&&isCompact()){S.qSelection='walk';S.qExpanded='walk'}
-   if(id==='plan')S.scr='plan';
+   if(id==='plan')S.scr='plan';if(id==='evening')S.scr='today';
    if(id==='mobileReview'){S.qSelection='walk';S.qExpanded='walk'}
    if(id==='assigned'){S.qSelection='walk';S.qExpanded='walk';S.revd.walk={st:'fu',at:'11:13',owner:1,due:'Today',note:'Check in about the walk.'};S.lastAt='11:13'}
    if(id==='marked'){S.qSelection='walk';S.qExpanded='walk';S.qMode='reviewed';S.revd.walk={st:'ok',at:'11:14'};S.lastAt='11:14'}
@@ -3597,7 +3872,7 @@ function drawPatient(reset=false){
  const inlineUndo=S.scr==='today'&&S.toast?.includes('tundo');
  let extra=!inlineUndo&&S.toast?`<div class="toast" role="status">${S.toast}</div>`:'';
  ph.innerHTML=linkImages(`<div class="scr${entered&&!S.rm?' enter fadein':''}">${html}</div>${extra}${overlay()}`);
- ph.dataset.screen=S.scr;
+ ph.dataset.screen=S.scr;ph.dataset.scale=k;syncReadingV();takeTwoSteps();revealOnceV();
  const sc=ph.querySelector('.scr');
  for(const fixed of sc.querySelectorAll(':scope>.foot,:scope>.tabs,:scope>.inp,:scope>.tip'))ph.appendChild(fixed);
  let nowOpen=ph.querySelector('.sheet,.menu');
@@ -3665,7 +3940,10 @@ function act(a){
  if(supportActV(k,v))return;
  if(k==='bpSave'){readingSavedV();return}
  if(k==='walkIntro'){S.toast=null;clearTimeout(toastT);S.goal=planned();S.checkpoint=false;S.inProgressPlan=0}
- if(k==='walkStart'){S.inProgressPlan=planned();S.rated=null}
+ if(k==='walkStart'){S.inProgressPlan=planned();S.lastShown=0;S.rated=null}
+ if(k==='rate'&&S.scr==='walkRate'){S.rated=S.rated===+v?null:+v;drawPatient();ph.querySelector('[data-a="rate:'+v+'"]')?.focus({preventScroll:true});return}
+ if(k==='saveWalk'&&S.scr==='walkRate'){finishV();go('walkDone');return}
+ if(k==='walkReturn'&&S.scr==='walkRate'&&S.el<S.goal*60){S.rated=null;S.paused=true;S.checkpoint=false;go('walkRun');tickV();ph.querySelector('#wpause')?.focus({preventScroll:true});announceV('Walk paused. Press Resume to continue.');return}
  if(k==='walkPause'){S.paused=!S.paused;S.checkpoint=false;if(!S.paused&&!timer)startWalk();tickV();ph.querySelector('#wpause').textContent=S.paused?'Resume':'Pause';return}
  if(k==='walkStop'&&S.el<1){S.paused=false;stopTimer();return go('walkIntro')}
  if(k==='sos'||k==='sosCall'){
@@ -3754,7 +4032,13 @@ document.getElementById('smallRestart').onclick=()=>{picker.close();resetSession
 const pickedV=()=>sizePanelV.querySelector('input:checked');
 function exampleTypeV(){sizePanelV.style.setProperty('--chosen',pickedV().value)}
 document.getElementById('readerOpen').onclick=()=>{
- sizePanelV.querySelector('input[value="'+teamFactorV+'"]').checked=true;
+ const patient=document.body.dataset.view==='patient';
+ sizePanelV.dataset.for=patient?'patient':'care';
+ sizePanelV.querySelector('h2').textContent=patient?'Patient text size':'Care Team text size';
+ sizePanelV.querySelector('p').textContent=patient?'Change the text in the patient app. You can also do this in Profile.':'Choose a size for the CRM. Anna’s phone has its own setting in Profile.';
+ sizePanelV.querySelector('.teamExample b').textContent=patient?'Morning walk':'Anna Weber';
+ sizePanelV.querySelector('.teamExample span').textContent=patient?planned()+' min · Easy pace':'Walk ended early';
+ sizePanelV.querySelector('input[value="'+(patient?S.k:teamFactorV)+'"]').checked=true;
  exampleTypeV();sizePanelV.showModal();pickedV().focus();sizePanelV.scrollTop=0
 };
 sizePanelV.onchange=exampleTypeV;
@@ -3765,6 +4049,11 @@ document.getElementById('teamAccept').onclick=()=>{
  const thread=screenCRM.querySelector('.in-thread');
  const wasCompact=isCompact();
  sizePanelV.close();
+ if(sizePanelV.dataset.for==='patient'){
+   if(n===S.k)return;
+   S.k=n;drawPatient();syncReadingV();document.getElementById('readerOpen').focus({preventScroll:true});
+   announceV('Patient text size '+n*100+' percent.');return
+ }
  if(n===teamFactorV)return;
  teamTypeV(n);
  if(wasCompact!==isCompact()){
@@ -3807,6 +4096,63 @@ function attachTeamMenuV(){
  };
  nav.append(more)
 }
+
+
+/* Patient preferences are local. The clinician has a separate scale. */
+function syncReadingV(){
+ const patient=document.body.dataset.view==='patient',trigger=document.getElementById('readerOpen');
+ const name=patient?'Patient text size':'Care Team text size';
+ const scale=patient?(S?.k||1):teamFactorV;
+ trigger.setAttribute('aria-label',name);trigger.title=name+' · '+Math.round(100*scale)+'%';
+ trigger.dataset.active=String(scale>1)
+}
+/* A single pass for each quiet moment. The text, controls, urgent states and focus never animate. */
+const quietSeenV=new Set();
+function revealOnceV(){
+ const scene=ph.querySelector('.v-dose .dose-pic, .v-evening .twilight, .v-finished>img');
+ if(!scene||view==='care'||document.hidden||S.overlay||!scene.getBoundingClientRect().width)return;
+ const key=scene.className||'finish';
+ if(quietSeenV.has(key))return;
+ quietSeenV.add(key);
+ if(reduceV())return;
+ scene.classList.add('lit-once');
+}
+function comfortMark(node,name){
+ if(!node||reduceV()||node.closest('.tone-red,.v-sim')||S.overlay==='urgent'||S.scr.startsWith('sos'))return;
+ node.classList.add(name);
+ node.addEventListener('animationend',()=>node.classList.remove(name),{once:true})
+}
+function quietAction(a){
+ if(!a||reduceV()||S.overlay==='urgent'||S.scr.startsWith('sos'))return;
+ if(/^(rate:|reason:|sym:)/.test(a)){
+  const picked=ph.querySelector('[data-a="'+a+'"] i svg path');
+  if(picked&&!['sym:0','sym:1'].includes(a))comfortMark(picked,'calm-check')
+ }
+ if(a==='chkSend'&&S.scr==='chkSent'&&!S.sym.some(i=>i<2))comfortMark(ph.querySelector('.ps-done path'),'calm-check');
+ if(a==='walkSkipRate'||a==='saveWalk')comfortMark(ph.querySelector('.v-meter .filled:last-of-type')||[...ph.querySelectorAll('.v-meter .filled')].pop(),'calm-focus');
+ if(a.startsWith('goal:')){
+  const marks=[...ph.querySelectorAll('.dialbars g')],count=marks.length;
+  const active=Math.ceil(S.goal*count/planned());
+  for(let i=Math.max(0,active-3);i<active;i++){
+   const mark=marks[i]?.querySelector('rect:nth-child(2)');
+   if(mark){mark.style.setProperty('--glow-delay',(i-active+3)*55+'ms');comfortMark(mark,'calm-goal')}
+  }
+ }
+}
+document.addEventListener('click',event=>{
+ const action=event.target.closest('[data-a]')?.dataset.a;
+ if(action)quietAction(action);
+ const key=event.target.closest('[data-p]')?.dataset.p;
+ if(key?.startsWith('reopen:')||key?.startsWith('rev:')){
+  if(!key.endsWith(':chk'))comfortMark(screenCRM.querySelector('.q-switch [aria-pressed="true"]'),'calm-focus')
+ }
+});
+document.addEventListener('submit',event=>{
+ if(reduceV())return;
+ const f=event.target?.dataset.f;
+ if(f==='follow'&&S.pModal!=='assign')comfortMark(screenCRM.querySelector('.follow-info'),'calm-focus');
+ if(f==='appt'&&S.pModal!=='appt')comfortMark(screenCRM.querySelector('.ev-line.new'),'calm-focus')
+});
 
 
 layout();resetSession(currentDemo);initHandoffV();
