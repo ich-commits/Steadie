@@ -5900,7 +5900,16 @@ function assignmentSheetV6(){
 function prepareScenarioV6(id){
  S.symTiming={};S.revisions=[];S.historyOpen={};S.pendingSymptom=null;
  if(!['revised','forReview','pairedCheck','answerDemo','historyDemo','changePending','changeReviewed'].includes(id))return;
- S.goal=20;S.inProgressPlan=20;S.rated=1;S.el=1200;finishV();
+ // The evening scenes pick up the same 11:10 walk and 11:13 follow-up as Case A.
+ const inStory=['forReview','changePending','changeReviewed'].includes(id);
+ S.goal=20;S.inProgressPlan=20;S.rated=inStory?null:1;S.el=inStory?600:1200;finishV();
+ if(inStory){
+   addClinicianMessage('How did your walk feel today?','11:11');
+   readThread('p');
+   teamThread().push({f:'p',t:'I stopped after ten minutes. Can we talk about tomorrow’s walk?',rd:true,at:'11:12'});
+   readThread('c');
+   S.revd.walk={st:'fu',owner:1,due:'Today',note:'Check in about the walk.',at:'11:13',by:'Dr. Koval'};
+ }
  if(id==='pairedCheck'||id==='answerDemo'){
    S.scr=id==='pairedCheck'?'today':'chk1';S.checkFrom='today';S.pView='patient';return
  }
